@@ -1,0 +1,1 @@
+Cada matéria publicada ganha uma pasta aqui. O robô apaga as com mais de 30 dias.
