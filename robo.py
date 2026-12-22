@@ -16,7 +16,8 @@ FEED = os.environ.get("FEED_URL", "https://www.rotlov.com.br/feeds/posts/default
 API = os.environ.get("IG_API", "https://graph.facebook.com/v26.0")
 CONTA_IG = "portalrotlov"  # só publica nesta conta, mesmo que a chave alcance outras
 YT = os.environ.get("YT_BASE", "https://img.youtube.com/vi")
-MAX_POR_DIA = 10          # teto de carrosséis em 24 h
+MAX_POR_DIA = 40          # teto de carrosséis em 24 h (o Instagram também tem o dele)
+INICIO = "2026-12-22T01:55:00+00:00"   # matérias de antes da estreia do robô não são publicadas
 IDADE_MAX_H = 48          # matéria mais velha que isso não é publicada
 MAX_TENTATIVAS = 3
 GUARDAR_DIAS = 30
@@ -142,7 +143,7 @@ def analisar(e):
                 topicos=topicos if len(topicos) >= 3 else [], imgs=x.imgs, video=(x.videos or [None])[0], cats=cats)
 
 def ler_feed():
-    r = requests.get(FEED, params={"alt": "json", "max-results": 15, "orderby": "published"}, headers=UA, timeout=40)
+    r = requests.get(FEED, params={"alt": "json", "max-results": 50, "orderby": "published"}, headers=UA, timeout=40)
     r.raise_for_status()
     return r.json()["feed"].get("entry", [])
 
@@ -184,7 +185,8 @@ def escolher():
     for e in reversed(entradas):          # da mais antiga para a mais nova
         i, p = e["id"]["$t"], posts.get(e["id"]["$t"])
         idade = agora() - dt.datetime.fromisoformat(e["published"]["$t"])
-        if p is None and idade > dt.timedelta(hours=IDADE_MAX_H):
+        antiga = dt.datetime.fromisoformat(e["published"]["$t"]) < dt.datetime.fromisoformat(INICIO)
+        if p is None and (antiga or idade > dt.timedelta(hours=IDADE_MAX_H)):
             posts[i] = {"status": "visto"}
         elif p and p["status"] == "tentando" and p["tentativas"] >= MAX_TENTATIVAS:
             p["status"] = "falhou"
@@ -396,7 +398,7 @@ def esperar(cid):
 
 def publicar():
     pend = ler(PENDENTE, None)
-    if not pend or not TOKEN:
+    if not pend or not TOKEN or not (RAIZ / "slides" / pend["pasta"]).is_dir():
         print("Nada para publicar.")
         return
     contas = ig("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])

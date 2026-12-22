@@ -212,6 +212,13 @@ def gerar():
     estado = robo.ler(robo.ESTADO, {"posts": {}})
     if estado["posts"].get(ident, {}).get("status") == "publicado" and robo.MODO != "previa":
         print("O post extra de hoje já saiu."); return
+    # Nova tentativa no mesmo dia: volta a fila ao ponto anterior, para sair o mesmo post.
+    CONTAS = ("nostalgia", "escolhas", "zerou", "fila")
+    if estado["posts"].get(ident, {}).get("status") == "tentando":
+        for k in CONTAS:
+            estado.pop(k, None)
+        estado.update(estado.get("antes", {}))
+    antes = {k: estado[k] for k in CONTAS if k in estado}
     tipo = os.environ.get("TIPO", "").strip()
     if tipo in ("", "automatico"):
         tipo = SEMANA[d.weekday()]
@@ -233,6 +240,7 @@ def gerar():
         return
     robo.gravar(robo.PENDENTE, {"id": ident, "titulo": titulo, "pasta": pasta, "n": len(paginas), "legenda": leg})
     estado["posts"][ident] = {"status": "tentando", "tentativas": 1, "titulo": titulo, "quando": robo.agora().isoformat()}
+    estado["antes"] = antes
     robo.gravar(robo.ESTADO, estado)
 
 
