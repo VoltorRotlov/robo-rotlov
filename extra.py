@@ -42,7 +42,8 @@ def jogo_do_dia(usados):
     anos = [a for a in range(1985, d.year - ANOS_MIN + 1)]
     def nota(j):
         n = d.year - int(j["released"][:4])
-        return j["added"] * (3 if n % 10 == 0 else 2 if n % 5 == 0 else 1)
+        qualidade = 3 if (j.get("metacritic") or 0) >= 80 else 1
+        return j["added"] * qualidade * (3 if n % 10 == 0 else 2 if n % 5 == 0 else 1)
     if not (d.month == 2 and d.day == 29):
         dia = buscar([f"{a}-{d:%m-%d},{a}-{d:%m-%d}" for a in anos])
         if dia:
@@ -134,12 +135,20 @@ TEMAS = [("Clássicos de 2004.", {"dates": "2004-01-02,2004-12-31"}), ("Jogos de
 def bons(jogos):
     return [j for j in jogos if j.get("background_image") and (j.get("esrb_rating") or {}).get("slug") != "adults-only"]
 
+def classicos(n, **filtro):
+    """Jogos populares e bem avaliados (80+ no Metacritic). Console antigo quase não tem nota: aí vale só a popularidade."""
+    top = bons(api("games", ordering="-added", page_size=n, metacritic="80,100", **filtro).get("results", []))
+    if len(top) < 8:
+        ids = {j["id"] for j in top}
+        top += [j for j in bons(api("games", ordering="-added", page_size=n, **filtro).get("results", [])) if j["id"] not in ids]
+    return top
+
 def post_nostalgia(estado, tmp):
     j, no_dia = jogo_do_dia(set(estado.get("nostalgia", [])))
     if not j:
         return None
     det, ano = api(f"games/{j['id']}"), j["released"][:4]
-    outros = [o["name"] for o in api("games", dates=f"{ano}-01-02,{ano}-12-31", ordering="-added", page_size=8).get("results", []) if o["id"] != j["id"]]
+    outros = [o["name"] for o in classicos(8, dates=f"{ano}-01-02,{ano}-12-31") if o["id"] != j["id"]]
     estado["nostalgia"] = (estado.get("nostalgia", []) + [str(j["id"])])[-1500:]
     tag = "#" + "".join(c for c in j["name"].split(":")[0].lower() if c.isalnum())
     return (slides_nostalgia(j, det, outros, no_dia, robo.baixar(j["background_image"], tmp)),
@@ -150,7 +159,7 @@ def post_escolha(estado, tmp):
     n = estado.get("escolhas", 0)
     tema, filtro = TEMAS[n % len(TEMAS)]
     sorteio, vistos, quatro = random.Random(str(hoje())), set(), []
-    lista = bons(api("games", ordering="-added", page_size=24, **filtro).get("results", []))
+    lista = classicos(20, **filtro)[:16]
     sorteio.shuffle(lista)
     for j in lista:                      # sem dois jogos da mesma série
         serie = " ".join(j["name"].lower().replace(":", "").split()[:2])
