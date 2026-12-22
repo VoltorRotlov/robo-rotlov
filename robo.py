@@ -13,7 +13,8 @@ import requests
 
 # ---------- ajustes ----------
 FEED = os.environ.get("FEED_URL", "https://www.rotlov.com.br/feeds/posts/default")
-API = os.environ.get("IG_API", "https://graph.instagram.com/v26.0")
+API = os.environ.get("IG_API", "https://graph.facebook.com/v26.0")
+CONTA_IG = "portalrotlov"  # só publica nesta conta, mesmo que a chave alcance outras
 YT = os.environ.get("YT_BASE", "https://img.youtube.com/vi")
 MAX_POR_DIA = 10          # teto de carrosséis em 24 h
 IDADE_MAX_H = 48          # matéria mais velha que isso não é publicada
@@ -383,8 +384,10 @@ def publicar():
     if not pend or not TOKEN:
         print("Nada para publicar.")
         return
-    eu = ig("GET", "me", fields="user_id,username")
-    conta = eu.get("user_id") or eu["id"]
+    contas = ig("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])
+    conta = next((c["id"] for c in contas if c.get("username", "").lower() == CONTA_IG), None)
+    if not conta:
+        raise SystemExit(f"A chave não dá acesso ao @{CONTA_IG}. Gere outra escolhendo essa conta.")
     # Se uma tentativa anterior chegou a publicar, não repete.
     recentes = ig("GET", f"{conta}/media", fields="id,caption", limit=15).get("data", [])
     feito = next((r["id"] for r in recentes if (r.get("caption") or "").split("\n")[0].strip() == pend["titulo"]), None)
@@ -400,7 +403,7 @@ def publicar():
         car = ig("POST", f"{conta}/media", media_type="CAROUSEL", children=",".join(filhos), caption=pend["legenda"])["id"]
         esperar(car)
         feito = ig("POST", f"{conta}/media_publish", creation_id=car)["id"]
-        print("Publicado em @" + eu.get("username", "?"))
+        print("Publicado em @" + CONTA_IG)
     estado = ler(ESTADO, {"posts": {}})
     estado["posts"][pend["id"]].update(status="publicado", media_id=feito, quando=agora().isoformat())
     gravar(ESTADO, estado)
