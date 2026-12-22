@@ -1,0 +1,66 @@
+name: Carrossel do Instagram
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "previa = só desenha | publicar-ultima = posta a matéria mais recente"
+        type: choice
+        default: previa
+        options: [previa, publicar-ultima, normal]
+permissions:
+  contents: write
+concurrency:
+  group: robo-rotlov
+  cancel-in-progress: false
+env:
+  MODO: ${{ inputs.modo || 'normal' }}
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Procurar matéria nova
+        id: v
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python robo.py verificar
+      - name: Desenhar os slides
+        if: steps.v.outputs.tem == 'sim'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          playwright install --with-deps chromium
+          python robo.py gerar
+      - name: Guardar a prévia para baixar
+        if: steps.v.outputs.tem == 'sim' && env.MODO == 'previa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa-dos-slides
+          path: slides/20*/
+          retention-days: 7
+      - name: Salvar no repositório
+        if: env.MODO != 'previa'
+        run: |
+          git config user.name "robo-rotlov"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Slides de matéria nova"; git pull -q --rebase; git push -q; }
+          echo "URL_SLIDES=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/slides" >> "$GITHUB_ENV"
+      - name: Publicar no Instagram
+        if: steps.v.outputs.tem == 'sim' && env.MODO != 'previa'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python robo.py publicar
+      - name: Registrar o resultado
+        if: steps.v.outputs.tem == 'sim' && env.MODO != 'previa'
+        run: |
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Publicado no Instagram"; git pull -q --rebase; git push -q; }
