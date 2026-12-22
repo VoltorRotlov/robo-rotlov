@@ -1,0 +1,64 @@
+name: Post extra das 18h
+on:
+  schedule:
+    - cron: "50 20 * * *"   # 17h50 em Brasília, para sair perto das 18h
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "previa = só desenha | normal = publica o post do dia"
+        type: choice
+        default: previa
+        options: [previa, normal]
+      tipo:
+        description: "automatico segue o calendário da semana"
+        type: choice
+        default: automatico
+        options: [automatico, nostalgia, escolha, zerou, curiosidade, easter-egg]
+permissions:
+  contents: write
+concurrency:
+  group: robo-rotlov
+  cancel-in-progress: false
+env:
+  MODO: ${{ inputs.modo || 'normal' }}
+  TIPO: ${{ inputs.tipo || 'automatico' }}
+jobs:
+  extra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Desenhar os slides
+        run: |
+          pip install -q -r requirements.txt
+          playwright install --with-deps chromium
+          python extra.py gerar
+      - name: Guardar a prévia para baixar
+        if: env.MODO == 'previa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa-extra
+          path: slides/*-extra/
+          retention-days: 7
+      - name: Salvar no repositório
+        if: env.MODO != 'previa'
+        run: |
+          git config user.name "robo-rotlov"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Slides do post extra"; git pull -q --rebase; git push -q; }
+          echo "URL_SLIDES=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/slides" >> "$GITHUB_ENV"
+      - name: Publicar no Instagram
+        if: env.MODO != 'previa'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python extra.py publicar
+      - name: Registrar o resultado
+        if: env.MODO != 'previa'
+        run: |
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Post extra publicado"; git pull -q --rebase; git push -q; }
