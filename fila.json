@@ -1,0 +1,951 @@
+[
+ {
+  "id": "konami-code",
+  "tipo": "Curiosidade",
+  "capa": "O código mais famoso dos games nasceu porque o jogo era *difícil demais*",
+  "historia": "Kazuhisa Hashimoto adaptava Gradius para o NES e não conseguia vencer o jogo nem para testar. Então criou um código que dava *todos os power-ups.*",
+  "titulo3": "Konami Code",
+  "teclas": [
+   "↑",
+   "↑",
+   "↓",
+   "↓",
+   "←",
+   "→",
+   "←",
+   "→",
+   "B",
+   "A"
+  ],
+  "mais": "O código foi parar na versão final do jogo. Depois ficou famoso em Contra, *onde dava 30 vidas.*",
+  "fontes": "Atlas Obscura e Today I Found Out",
+  "tags": "#konami #contra #gradius"
+ },
+ {
+  "id": "creeper",
+  "tipo": "Curiosidade",
+  "capa": "O Creeper do Minecraft era para ser *um porco*",
+  "historia": "Ao criar o porco do jogo, Notch trocou sem querer a altura pelo comprimento. Saiu um bicho *alto, em pé e com quatro patinhas.*",
+  "mais": "Ele achou a criatura tão sinistra que decidiu manter como monstro. O erro virou *o rosto do Minecraft.*",
+  "fontes": "Minecraft.net e GameZone",
+  "tags": "#minecraft #creeper #mojang"
+ },
+ {
+  "id": "gta-bug",
+  "tipo": "Curiosidade",
+  "capa": "Um bug na polícia ajudou a *salvar o primeiro GTA*",
+  "historia": "O jogo se chamava Race’n’Chase e quase foi cancelado. Até que um erro deixou a polícia maluca: *os carros tentavam passar por cima de você.*",
+  "mais": "Fugir daqueles policiais era mais divertido que o resto do jogo. A equipe abraçou a ideia e *o projeto virou Grand Theft Auto.*",
+  "fontes": "PC Gamer e Game Informer",
+  "tags": "#gta #rockstargames #bug"
+ },
+ {
+  "id": "space-invaders",
+  "tipo": "Curiosidade",
+  "capa": "Space Invaders acelera por causa de *uma limitação da máquina*",
+  "historia": "O fliperama de 1978 sofria para mover tantos aliens ao mesmo tempo. Cada um que você eliminava *aliviava o trabalho da máquina.*",
+  "mais": "Com menos aliens na tela, os que sobravam andavam mais rápido, e o som acelerava junto. A limitação *virou a tensão do jogo.*",
+  "fontes": "IEEE Spectrum e Tom’s Hardware",
+  "tags": "#spaceinvaders #arcade #retrogaming"
+ },
+ {
+  "id": "mario-segale",
+  "tipo": "Curiosidade",
+  "capa": "Mario tem o nome do *dono do galpão da Nintendo*",
+  "historia": "Em Donkey Kong, o herói era chamado só de Jumpman. O nome Mario veio de Mario Segale, *que alugava um galpão para a Nintendo* nos Estados Unidos.",
+  "mais": "A Nintendo confirmou a origem em 2015. Já Segale brincou com um jornal, anos antes, que *ainda esperava os cheques de direitos autorais.*",
+  "fontes": "NPR, TechSpot e The Seattle Times",
+  "tags": "#mario #nintendo #donkeykong"
+ },
+ {
+  "id": "mew",
+  "tipo": "Curiosidade",
+  "capa": "Mew entrou em Pokémon *na última hora e escondido*",
+  "historia": "Quando a equipe apagou as ferramentas de teste, sobrou um espacinho no cartucho: *uns 300 bytes,* segundo o criador do Mew, Shigeki Morimoto.",
+  "mais": "A ordem era não mexer em mais nada. Ele colocou o Mew mesmo assim, como uma brincadeira interna. *E o jogador nem deveria encontrar.*",
+  "fontes": "Iwata Asks e GameSpot",
+  "tags": "#pokemon #mew #gameboy"
+ },
+ {
+  "id": "kirby",
+  "tipo": "Curiosidade",
+  "capa": "O Kirby era só *um desenho provisório*",
+  "historia": "Masahiro Sakurai precisava de um boneco simples para testar o jogo enquanto o herói de verdade não ficava pronto. *Desenhou uma bolinha.*",
+  "mais": "Com o tempo, ele gostou mais da bolinha do que do plano original. Durante a produção, o personagem se chamava *Popopo.*",
+  "fontes": "Kotaku e Game Informer",
+  "tags": "#kirby #nintendo #gameboy"
+ },
+ {
+  "id": "devil-may-cry",
+  "tipo": "Curiosidade",
+  "capa": "Devil May Cry nasceu como *Resident Evil 4*",
+  "historia": "Hideki Kamiya dirigia o novo Resident Evil para PS2. Só que o jogo ficou estiloso e acelerado demais *para uma série de terror.*",
+  "mais": "O produtor Shinji Mikami defendeu que ele virasse um jogo próprio. Assim surgiu Dante, *e Resident Evil 4 recomeçou do zero.*",
+  "fontes": "Siliconera e ComicBook",
+  "tags": "#devilmaycry #residentevil #capcom"
+ },
+ {
+  "id": "popeye",
+  "tipo": "Curiosidade",
+  "capa": "Donkey Kong era para ser *um jogo do Popeye*",
+  "historia": "Shigeru Miyamoto queria usar Popeye, Olívia Palito e Brutus. Mas a Nintendo *não conseguiu os direitos* dos personagens.",
+  "mais": "Ele precisou inventar um elenco novo: um gorila, uma moça em perigo e um carpinteiro que pulava barris. *Esse carpinteiro virou o Mario.*",
+  "fontes": "GameSpot e History",
+  "tags": "#donkeykong #mario #nintendo"
+ },
+ {
+  "id": "tetris",
+  "tipo": "Curiosidade",
+  "capa": "O criador do Tetris passou anos *sem ganhar com o jogo*",
+  "historia": "Alexey Pajitnov criou Tetris em 1984, trabalhando para o governo soviético. *Os direitos ficaram com o Estado.*",
+  "mais": "O jogo virou febre mundial, mas ele só passou a receber royalties em 1996, *12 anos depois de criar.*",
+  "fontes": "Biography e The Moscow Times",
+  "tags": "#tetris #gameboy #retrogaming"
+ },
+ {
+  "id": "silent-hill",
+  "tipo": "Curiosidade",
+  "capa": "A névoa de Silent Hill escondia *um limite do PS1*",
+  "historia": "O console não dava conta de desenhar a cidade inteira ao longe. A solução foi *cobrir tudo com névoa e escuridão.*",
+  "mais": "O truque técnico virou a alma do jogo: não ver o que vem pela frente *dá muito mais medo.*",
+  "fontes": "PC Gamer e GamesRadar",
+  "tags": "#silenthill #ps1 #survivalhorror"
+ },
+ {
+  "id": "goldeneye",
+  "tipo": "Curiosidade",
+  "capa": "O multiplayer de GoldenEye foi feito *sem avisar a Nintendo*",
+  "historia": "O modo só entrou nos últimos meses, em 1997. A chefia da Rare e a Nintendo *não sabiam que ele estava sendo criado.*",
+  "mais": "O programador Steve Ellis fez a maior parte do trabalho. O modo improvisado virou *a parte mais lembrada do jogo.*",
+  "fontes": "Engadget e GameSpot",
+  "tags": "#goldeneye #nintendo64 #rare"
+ },
+ {
+  "id": "combos",
+  "tipo": "Curiosidade",
+  "capa": "Os combos de Street Fighter II surgiram *por acaso*",
+  "historia": "O produtor Noritaka Funamizu procurava bugs na fase bônus do carro quando notou algo estranho: *dava para emendar golpes.*",
+  "mais": "A equipe achou difícil demais para alguém usar e deixou no jogo. *Os combos viraram a base dos jogos de luta.*",
+  "fontes": "GamingBolt e TheXboxHub",
+  "tags": "#streetfighter #capcom #jogosdeluta"
+ },
+ {
+  "id": "halo-lauren",
+  "tipo": "Easter egg",
+  "capa": "Halo 3 esconde um parabéns que *só aparece no Natal*",
+  "historia": "Em 25 de dezembro, segure os dois analógicos na tela de carregamento. No anel surge a frase *“Happy Birthday, Lauren!”*",
+  "mais": "Foi um presente do programador Adrian Perez para a esposa, que faz aniversário nesse dia. Os fãs levaram *sete anos para achar.*",
+  "fontes": "Game Informer e TechCrunch",
+  "tags": "#halo #halo3 #xbox"
+ },
+ {
+  "id": "adventure",
+  "tipo": "Easter egg",
+  "capa": "Ele escondeu o próprio nome no jogo *sem avisar a Atari*",
+  "historia": "A Atari não dava crédito público a quem fazia os jogos. Em Adventure, de 1980, Warren Robinett criou uma sala secreta com a frase *“Created by Warren Robinett”.*",
+  "mais": "Para entrar, era preciso achar um ponto cinza de 1 pixel e levá-lo ao lugar certo do mapa. Foi com esse segredo que o nome *“easter egg” chegou aos games.*",
+  "fontes": "Atari, AV Club e Wikipedia",
+  "tags": "#atari #easteregg #retrogaming"
+ },
+ {
+  "id": "romero",
+  "tipo": "Easter egg",
+  "capa": "O chefão final de Doom II esconde *a cabeça de um dos criadores*",
+  "historia": "Atrás do demônio gigante da última fase está a cabeça de John Romero, cofundador da id Software. *É nela que seus foguetes acertam.*",
+  "mais": "A fala estranha do chefe, tocada de trás para frente, diz em inglês: *“Para vencer o jogo, você precisa me matar, John Romero”.*",
+  "fontes": "Bethesda e Doom Wiki",
+  "tags": "#doom #doom2 #easteregg"
+ },
+ {
+  "id": "gant-bridge",
+  "tipo": "Easter egg",
+  "capa": "GTA San Andreas tem uma placa que *manda você embora*",
+  "historia": "No alto da ponte Gant, em San Fierro, uma placa diz em inglês: *“Não há easter eggs aqui em cima. Vá embora.”*",
+  "mais": "Para ler, só chegando lá de jetpack, helicóptero ou avião. Ou seja: a placa que nega o easter egg *é o próprio easter egg.*",
+  "fontes": "GTABase e TheGamer",
+  "tags": "#gta #gtasanandreas #easteregg"
+ },
+ {
+  "id": "arkham",
+  "tipo": "Easter egg",
+  "capa": "Batman escondeu *a própria continuação* e ninguém achou",
+  "historia": "Batman: Arkham Asylum tem uma sala secreta ao lado do escritório do diretor. Dentro dela estavam *as plantas de Arkham City,* o jogo seguinte.",
+  "mais": "Não havia nenhuma pista para explodir aquela parede. Depois de uns seis meses de espera, *o próprio estúdio contou o segredo.*",
+  "fontes": "Game Informer e TheSixthAxis",
+  "tags": "#batman #arkhamasylum #easteregg"
+ },
+ {
+  "id": "cow-level",
+  "tipo": "Easter egg",
+  "capa": "A fase secreta das vacas começou como *uma mentira dos fãs*",
+  "historia": "Em 1997, corria o boato de que clicar várias vezes em uma vaca de Diablo abria uma fase secreta. *Era tudo invenção.*",
+  "mais": "A Blizzard entrou na brincadeira: em StarCraft, colocou o código “não existe fase das vacas”. Em Diablo II, *criou a fase de verdade.*",
+  "fontes": "PC Gamer e Wikipedia",
+  "tags": "#diablo #blizzard #easteregg"
+ },
+ {
+  "id": "vice-city",
+  "tipo": "Easter egg",
+  "capa": "GTA Vice City tem *um ovo de Páscoa de verdade*",
+  "historia": "No terraço do prédio da VCN, no centro, dá para *atravessar uma janela falsa* do edifício ao lado.",
+  "mais": "Lá dentro, sobre um pedestal, está um ovo de chocolate com a frase *“Happy Easter”.* A Rockstar levou o termo ao pé da letra.",
+  "fontes": "GamesRadar e Grand Theft Wiki",
+  "tags": "#gta #vicecity #rockstargames"
+ },
+ {
+  "id": "houlihan",
+  "tipo": "Easter egg",
+  "capa": "Zelda tem uma sala secreta *com o nome de um fã*",
+  "historia": "Em A Link to the Past, quando o jogo se perde e não sabe onde colocar Link, ele vai parar em *uma sala cheia de rupias azuis.*",
+  "mais": "A placa diz que a sala é de Chris Houlihan. O nome entrou no jogo como *prêmio de um concurso da revista Nintendo Power.*",
+  "fontes": "GamesRadar e StrategyWiki",
+  "tags": "#zelda #nintendo #supernintendo"
+ },
+ {
+  "id": "reptile",
+  "tipo": "Easter egg",
+  "capa": "Mortal Kombat tinha *um lutador escondido*",
+  "historia": "Reptile, o ninja verde, não aparecia na seleção. Ele surgia do nada antes das lutas só para *dar pistas de como ser encontrado.*",
+  "mais": "Era preciso vencer na fase The Pit com dois Flawless, sem defender, e terminar com Fatality. *Foi o primeiro personagem secreto dos jogos de luta.*",
+  "fontes": "Guinness World Records e Warner Bros.",
+  "tags": "#mortalkombat #reptile #arcade"
+ },
+ {
+  "id": "notched-pickaxe",
+  "tipo": "Easter egg",
+  "capa": "Skyrim tem *uma homenagem ao Minecraft*",
+  "historia": "No ponto mais alto do mapa, a Garganta do Mundo, há uma picareta presa na pedra: *a Notched Pickaxe.*",
+  "mais": "O nome brinca com Notch, criador de Minecraft. Ele respondeu que colocaria no jogo dele *uma picareta com o nome de Todd Howard.*",
+  "fontes": "Game Informer e UESP",
+  "tags": "#skyrim #minecraft #bethesda"
+ },
+ {
+  "id": "dog-ending",
+  "tipo": "Easter egg",
+  "capa": "Em Silent Hill 2, o culpado de tudo pode ser *um cachorro*",
+  "historia": "Com uma chave especial, James entra na sala de observação do hotel e encontra uma Shiba Inu *controlando os painéis.*",
+  "mais": "O nome dela é Mira. O final de piada fez tanto sucesso que *voltou no remake de 2024.*",
+  "fontes": "GameSpot e VideoGamer",
+  "tags": "#silenthill2 #silenthill #shibainu"
+ },
+ {
+  "id": "far-cry-4",
+  "tipo": "Easter egg",
+  "capa": "Dá para terminar Far Cry 4 *sem dar um tiro*",
+  "historia": "No começo, o vilão Pagan Min sai da mesa e pede que você espere. *Quase todo mundo foge.*",
+  "mais": "Se você ficar sentado por uns 15 minutos, ele volta, leva você aonde queria ir *e os créditos sobem.*",
+  "fontes": "GameSpot e Engadget",
+  "tags": "#farcry4 #farcry #ubisoft"
+ },
+ {
+  "id": "uncharted-crash",
+  "tipo": "Easter egg",
+  "capa": "Uncharted 4 tem *uma fase de Crash Bandicoot*",
+  "historia": "Nathan Drake senta no sofá, liga um PS1 e joga Crash. *E quem controla é você,* fugindo da pedra gigante.",
+  "mais": "A brincadeira tem motivo: os dois jogos são da Naughty Dog. O estúdio *refez a fase inteira* só para essa cena.",
+  "fontes": "Kotaku e Push Square",
+  "tags": "#uncharted4 #crashbandicoot #naughtydog"
+ },
+ {
+  "id": "puck-man",
+  "tipo": "Curiosidade",
+  "capa": "Pac-Man mudou de nome *por medo de vandalismo*",
+  "historia": "No Japão, o jogo se chamava Puck Man. O nome vem de “paku-paku”, *o som de mastigar em japonês.*",
+  "mais": "Nos Estados Unidos, temeram que alguém riscasse o P do fliperama até virar um F. *Trocaram por Pac-Man* e resolveram o problema.",
+  "fontes": "Mental Floss",
+  "tags": "#pacman #namco #arcade"
+ },
+ {
+  "id": "laura-cruz",
+  "tipo": "Curiosidade",
+  "capa": "Lara Croft quase se chamou *Laura Cruz*",
+  "historia": "Na primeira versão, a heroína de Tomb Raider era *uma sul-americana chamada Laura Cruz.*",
+  "mais": "O estúdio quis um nome mais britânico. O sobrenome Croft *saiu de uma lista telefônica.*",
+  "fontes": "Game Informer e Mental Floss",
+  "tags": "#tombraider #laracroft #ps1"
+ },
+ {
+  "id": "final-fantasy",
+  "tipo": "Curiosidade",
+  "capa": "Final Fantasy tem “final” no nome porque *podia ser o último*",
+  "historia": "Hironobu Sakaguchi pretendia largar os games se o jogo não vendesse bem. O nome era *uma piada com essa despedida.*",
+  "mais": "Vendeu cerca de 400 mil cópias no lançamento. A “fantasia final” virou *uma das maiores séries de RPG.*",
+  "fontes": "Mental Floss",
+  "tags": "#finalfantasy #squareenix #rpg"
+ },
+ {
+  "id": "sweet-home",
+  "tipo": "Curiosidade",
+  "capa": "Resident Evil começou como *remake de outro jogo*",
+  "historia": "A ideia era refazer Sweet Home, um jogo de terror da própria Capcom. *O projeto mudou tanto que virou outra coisa.*",
+  "mais": "Ele chegou a ser em primeira pessoa. A mansão foi inspirada no hotel do filme *O Iluminado.*",
+  "fontes": "Mental Floss",
+  "tags": "#residentevil #capcom #survivalhorror"
+ },
+ {
+  "id": "ac-persia",
+  "tipo": "Curiosidade",
+  "capa": "Assassin’s Creed nasceu como *Prince of Persia*",
+  "historia": "O projeto se chamava Prince of Persia: Assassins. Você controlaria uma assassina que protegia *um príncipe em Jerusalém.*",
+  "mais": "A Ubisoft recusou a ideia depois de cerca de um ano. O jogo foi refeito e *virou uma série própria.*",
+  "fontes": "Game Informer",
+  "tags": "#assassinscreed #princeofpersia #ubisoft"
+ },
+ {
+  "id": "mk-van-damme",
+  "tipo": "Curiosidade",
+  "capa": "Mortal Kombat era para ser *um jogo do Van Damme*",
+  "historia": "A equipe queria Jean-Claude Van Damme como estrela, misturando ideias de *seus filmes de luta.*",
+  "mais": "O acordo não saiu, e eles seguiram sem ele. No lugar do ator, criaram *um elenco inteiro de lutadores.*",
+  "fontes": "Mental Floss",
+  "tags": "#mortalkombat #vandamme #arcade"
+ },
+ {
+  "id": "nintendo-playstation",
+  "tipo": "Curiosidade",
+  "capa": "O PlayStation começou como *acessório do Super Nintendo*",
+  "historia": "Ken Kutaragi, da Sony, trabalhava em um leitor de CD para o Super Nintendo. *O nome já era Play Station.*",
+  "mais": "A Nintendo desistiu e fechou com a Philips. A Sony decidiu lançar o próprio console *e virou a maior rival.*",
+  "fontes": "GamesRadar",
+  "tags": "#playstation #nintendo #sony"
+ },
+ {
+  "id": "tetris-espaco",
+  "tipo": "Curiosidade",
+  "capa": "Tetris foi *o primeiro jogo jogado no espaço*",
+  "historia": "Em 1993, o cosmonauta Aleksandr Serebrov levou um Game Boy para a *estação espacial Mir.*",
+  "mais": "O cartucho era de Tetris. Depois da viagem, o conjunto foi leiloado por *1.220 dólares.*",
+  "fontes": "Game Informer",
+  "tags": "#tetris #gameboy #espaco"
+ },
+ {
+  "id": "nba-jam",
+  "tipo": "Curiosidade",
+  "capa": "O criador de NBA Jam *roubava contra os Bulls*",
+  "historia": "Mark Turmell torcia para o Detroit Pistons, rival do Chicago. Então ele *mexeu no código do jogo.*",
+  "mais": "No fim de partidas apertadas, os arremessos decisivos dos Bulls *tinham mais chance de errar.* Ele mesmo contou.",
+  "fontes": "Game Informer",
+  "tags": "#nbajam #basquete #arcade"
+ },
+ {
+  "id": "gene-sonic",
+  "tipo": "Curiosidade",
+  "capa": "Existe um gene humano chamado *Sonic Hedgehog*",
+  "historia": "O cientista Robert Riddle precisava batizar um gene. A ideia veio de *uma revista em quadrinhos do Sonic* que a filha lia.",
+  "mais": "O nome pegou e é usado pela ciência até hoje. A sigla é *SHH.*",
+  "fontes": "Game Informer",
+  "tags": "#sonic #sega #ciencia"
+ },
+ {
+  "id": "ps3-supercomputador",
+  "tipo": "Curiosidade",
+  "capa": "A Força Aérea dos EUA montou um supercomputador *com PS3*",
+  "historia": "Em 2010, ela juntou mais de 1.700 consoles em um só sistema, *o Condor Cluster.*",
+  "mais": "Custou cerca de 2 milhões de dólares, porque comprar PS3 saía *bem mais barato que peças comuns.*",
+  "fontes": "Game Informer",
+  "tags": "#ps3 #playstation #tecnologia"
+ },
+ {
+  "id": "dragon-quest",
+  "tipo": "Curiosidade",
+  "capa": "No Japão, Dragon Quest saía *no fim de semana*",
+  "historia": "Quando o lançamento caía em dia útil, milhares de pessoas *faltavam ao trabalho e à escola* para comprar.",
+  "mais": "Por isso as estreias passaram a ser em dias de folga. *Isso é ter fã de verdade.*",
+  "fontes": "GamesRadar",
+  "tags": "#dragonquest #rpg #japao"
+ },
+ {
+  "id": "metroid-samus",
+  "tipo": "Curiosidade",
+  "capa": "Samus só virou mulher *no meio da produção de Metroid*",
+  "historia": "Alguém da equipe sugeriu que a pessoa dentro da armadura fosse uma mulher. *Todo mundo gostou.*",
+  "mais": "O jogo guardou o segredo para o final. A grande inspiração era o filme *Alien.*",
+  "fontes": "Mental Floss",
+  "tags": "#metroid #samus #nintendo"
+ },
+ {
+  "id": "metal-gear",
+  "tipo": "Curiosidade",
+  "capa": "Metal Gear virou jogo de se esconder *por falta de potência*",
+  "historia": "Hideo Kojima deveria fazer um jogo de tiro, mas a máquina *não aguentava muitos inimigos na tela.*",
+  "mais": "A saída foi fugir em vez de atirar, com inspiração no filme Fugindo do Inferno. *Nasceu um clássico da furtividade.*",
+  "fontes": "Mental Floss",
+  "tags": "#metalgear #kojima #konami"
+ },
+ {
+  "id": "bigode-mario",
+  "tipo": "Curiosidade",
+  "capa": "O bigode do Mario existe por causa *dos poucos pixels*",
+  "historia": "Nos gráficos antigos, não dava para desenhar *uma boca e um rosto direito.*",
+  "mais": "O bigode resolveu: separa o nariz do resto da cara com poucos quadradinhos. *Virou a marca registrada dele.*",
+  "fontes": "GameSpot",
+  "tags": "#mario #nintendo #pixelart"
+ },
+ {
+  "id": "bloco-moedas",
+  "tipo": "Curiosidade",
+  "capa": "O bloco de várias moedas do Mario *era um erro*",
+  "historia": "Em Super Mario Bros., um bloco soltava mais moedas do que deveria. *Era uma falha de programação.*",
+  "mais": "A equipe achou divertido e deixou. O erro virou *uma tradição da série.*",
+  "fontes": "GameSpot",
+  "tags": "#supermariobros #nintendo #nes"
+ },
+ {
+  "id": "chain-chomp",
+  "tipo": "Curiosidade",
+  "capa": "O Chain Chomp veio de *um susto na infância*",
+  "historia": "Quando criança, Shigeru Miyamoto deu de cara com um cachorro bravo *preso por uma corrente.*",
+  "mais": "Anos depois, a lembrança virou aquela bola de dentes que avança no Mario *e é puxada de volta.*",
+  "fontes": "GameSpot",
+  "tags": "#mario #chainchomp #nintendo"
+ },
+ {
+  "id": "yoshi",
+  "tipo": "Curiosidade",
+  "capa": "Yoshi era para estar *no primeiro Super Mario Bros.*",
+  "historia": "A Nintendo queria dar uma montaria ao Mario desde o início, mas *o Nintendinho não dava conta.*",
+  "mais": "O dinossauro só estreou no Super Nintendo, em Super Mario World. *A espera valeu a pena.*",
+  "fontes": "GameSpot",
+  "tags": "#yoshi #supermarioworld #nintendo"
+ },
+ {
+  "id": "tenis-sonic",
+  "tipo": "Curiosidade",
+  "capa": "O tênis do Sonic foi inspirado em *Michael Jackson*",
+  "historia": "O desenhista Naoto Ohshima contou que o visual do calçado veio da capa do *álbum Bad, de 1987.*",
+  "mais": "E o azul do ouriço? *É a cor do logo da Sega.*",
+  "fontes": "Mental Floss",
+  "tags": "#sonic #sega #michaeljackson"
+ },
+ {
+  "id": "willie-wombat",
+  "tipo": "Curiosidade",
+  "capa": "Crash Bandicoot se chamava *Willie the Wombat*",
+  "historia": "Esse era o nome do personagem durante a criação. *A ideia era ter um rival para o Sonic.*",
+  "mais": "Como ele passava o jogo quebrando caixas, virou Crash, *o barulho da batida em inglês.*",
+  "fontes": "Flavorwire",
+  "tags": "#crashbandicoot #naughtydog #ps1"
+ },
+ {
+  "id": "ff7-n64",
+  "tipo": "Curiosidade",
+  "capa": "Final Fantasy VII foi planejado *para o Nintendo 64*",
+  "historia": "A série morava nos consoles da Nintendo. Só que o jogo *não cabia nos cartuchos.*",
+  "mais": "A Square foi para o PlayStation e seus CDs. Pelas contas citadas na época, *seriam 13 cartuchos.*",
+  "fontes": "GamesRadar e Game Informer",
+  "tags": "#finalfantasy7 #ps1 #nintendo64"
+ },
+ {
+  "id": "zelda-nome",
+  "tipo": "Curiosidade",
+  "capa": "Zelda tem o nome de *uma escritora de verdade*",
+  "historia": "Shigeru Miyamoto gostou do som de Zelda Fitzgerald, escritora e *esposa do autor de O Grande Gatsby.*",
+  "mais": "A princesa ganhou o nome. E Link, em inglês, significa *a ligação entre o jogador e o jogo.*",
+  "fontes": "Mental Floss",
+  "tags": "#zelda #nintendo #link"
+ },
+ {
+  "id": "halo-nomes",
+  "tipo": "Curiosidade",
+  "capa": "Halo já se chamou *Blam! e Monkey Nuts*",
+  "historia": "Esses foram dois dos nomes provisórios usados pela Bungie *durante a criação do jogo.*",
+  "mais": "O nome final veio do anel gigante onde a história acontece. *Ainda bem.*",
+  "fontes": "Mental Floss",
+  "tags": "#halo #xbox #bungie"
+ },
+ {
+  "id": "doom-nome",
+  "tipo": "Curiosidade",
+  "capa": "O nome Doom saiu de *um filme do Tom Cruise*",
+  "historia": "Em A Cor do Dinheiro, perguntam o que ele leva no estojo. A resposta é *“Doom”.*",
+  "mais": "John Carmack gostou da ideia de chegar com algo que ninguém esperava. *E foi o que aconteceu com os jogos de tiro.*",
+  "fontes": "Mental Floss",
+  "tags": "#doom #idsoftware #fps"
+ },
+ {
+  "id": "klobb",
+  "tipo": "Curiosidade",
+  "capa": "A pior arma de GoldenEye *homenageia uma pessoa*",
+  "historia": "A Klobb, famosa por não acertar nada, tem o nome de Ken Lobb, *produtor que trabalhava na Nintendo.*",
+  "mais": "O diretor Martin Hollis disse depois que *se arrependeu da escolha.*",
+  "fontes": "Nintendo Life",
+  "tags": "#goldeneye #nintendo64 #rare"
+ },
+ {
+  "id": "goldeneye-trilhos",
+  "tipo": "Curiosidade",
+  "capa": "GoldenEye começou como *jogo sobre trilhos*",
+  "historia": "A inspiração era Virtua Cop: a câmera andaria sozinha e *você só miraria.*",
+  "mais": "A equipe acabou liberando o movimento. A maioria ali *nunca tinha feito um jogo antes.*",
+  "fontes": "Nintendo Life",
+  "tags": "#goldeneye #nintendo64 #fps"
+ },
+ {
+  "id": "rocket-jump",
+  "tipo": "Curiosidade",
+  "capa": "O pulo com foguete de Quake *não estava nos planos*",
+  "historia": "Jogadores perceberam que atirar no próprio pé lançava o personagem *para o alto.*",
+  "mais": "Em vez de proibir, os jogos seguintes abraçaram a ideia. *Virou técnica clássica dos jogos de tiro.*",
+  "fontes": "WhatCulture",
+  "tags": "#quake #idsoftware #fps"
+ },
+ {
+  "id": "tf2-spy",
+  "tipo": "Curiosidade",
+  "capa": "O Spy de Team Fortress 2 nasceu de *um bug*",
+  "historia": "Em um mod de Quake, uma falha fazia inimigos aparecerem *com as cores do seu time.*",
+  "mais": "A confusão era tão boa que virou uma classe inteira: *o espião que se disfarça de aliado.*",
+  "fontes": "WhatCulture",
+  "tags": "#teamfortress2 #valve #fps"
+ },
+ {
+  "id": "fat-man",
+  "tipo": "Curiosidade",
+  "capa": "O “ding” da arma nuclear de Fallout 3 é *o sino do almoço*",
+  "historia": "A Fat Man faz um sininho ao lançar a miniogiva. O som foi gravado *na cafeteria da Bethesda.*",
+  "mais": "Já a arma foi inspirada em um lançador nuclear portátil real, *o Davy Crockett.*",
+  "fontes": "Game Informer",
+  "tags": "#fallout3 #bethesda #fallout"
+ },
+ {
+  "id": "reznor",
+  "tipo": "Curiosidade",
+  "capa": "Um inimigo do Mario tem o nome do *vocalista do Nine Inch Nails*",
+  "historia": "Reznor, o triceratops que cospe fogo em Super Mario World, *homenageia Trent Reznor.*",
+  "mais": "Coincidência boa: anos depois, o músico faria *a trilha sonora de Quake.*",
+  "fontes": "Game Informer",
+  "tags": "#supermarioworld #nineinchnails #quake"
+ },
+ {
+  "id": "jenova-chen",
+  "tipo": "Curiosidade",
+  "capa": "O criador de Journey se batizou com *um vilão de Final Fantasy*",
+  "historia": "Xinghan Chen adotou o nome Jenova, *a criatura de Final Fantasy VII.*",
+  "mais": "Como Jenova Chen, ele criou Flower e Journey, *dois dos jogos mais bonitos do PlayStation 3.*",
+  "fontes": "Game Informer",
+  "tags": "#journey #finalfantasy7 #ps3"
+ },
+ {
+  "id": "polygon-man",
+  "tipo": "Curiosidade",
+  "capa": "O primeiro mascote do PlayStation era *uma cabeça roxa*",
+  "historia": "Polygon Man, uma cabeça pontuda e flutuante, *foi descartado antes do lançamento nos Estados Unidos.*",
+  "mais": "Ele voltou anos depois, como chefão final de *PlayStation All-Stars Battle Royale.*",
+  "fontes": "GamesRadar",
+  "tags": "#playstation #ps1 #retrogaming"
+ },
+ {
+  "id": "startropics",
+  "tipo": "Curiosidade",
+  "capa": "Um jogo de NES pedia *para molhar uma carta de papel*",
+  "historia": "StarTropics vinha com uma carta na caixa. Em certo momento, *o código para avançar estava nela.*",
+  "mais": "Quem alugava o jogo ou perdia o papel ficava travado. A Nintendo precisou *publicar a resposta na revista.*",
+  "fontes": "Mental Floss",
+  "tags": "#startropics #nes #retrogaming"
+ },
+ {
+  "id": "gt2-cheiro",
+  "tipo": "Curiosidade",
+  "capa": "Gran Turismo 2 tinha *um disco com cheiro*",
+  "historia": "Na versão britânica, era só raspar o CD para sentir *o cheiro de uma parada nos boxes.*",
+  "mais": "O FIFA 2001 fez o mesmo por lá, só que com *cheiro de gramado.*",
+  "fontes": "Game Informer",
+  "tags": "#granturismo #ps1 #fifa"
+ },
+ {
+  "id": "obama",
+  "tipo": "Curiosidade",
+  "capa": "Obama fez campanha *dentro de Burnout Paradise*",
+  "historia": "Em 2008, a campanha dele comprou outdoors virtuais em *18 jogos.*",
+  "mais": "Quem jogava em dez estados americanos via o anúncio na pista, *no meio da corrida.*",
+  "fontes": "Game Informer",
+  "tags": "#burnoutparadise #madden #games2008"
+ },
+ {
+  "id": "comboy",
+  "tipo": "Curiosidade",
+  "capa": "Na Coreia, o Nintendinho era *vendido pela Hyundai*",
+  "historia": "O país restringia produtos culturais do Japão. Então a Hyundai lançou o console com outro nome: *Comboy.*",
+  "mais": "Depois vieram o Super Comboy *e o Comboy 64.*",
+  "fontes": "Game Informer",
+  "tags": "#nintendo #nes #hyundai"
+ },
+ {
+  "id": "king-kong",
+  "tipo": "Curiosidade",
+  "capa": "A Nintendo foi processada por causa de *King Kong*",
+  "historia": "A Universal dizia que Donkey Kong copiava o gorila dela. *A Nintendo venceu o caso.*",
+  "mais": "O advogado se chamava John Kirby. Anos depois, *um certo herói cor-de-rosa ganhou o nome Kirby.*",
+  "fontes": "Mental Floss e Den of Geek",
+  "tags": "#donkeykong #kirby #nintendo"
+ },
+ {
+  "id": "little-mac",
+  "tipo": "Curiosidade",
+  "capa": "O herói de Punch-Out!! foi inspirado em *um Big Mac*",
+  "historia": "Little Mac é baixinho por um motivo prático: assim dá para *enxergar o adversário atrás dele.*",
+  "mais": "E Mike Tyson? Cedeu a imagem por três anos *em troca de 50 mil dólares.*",
+  "fontes": "Mental Floss",
+  "tags": "#punchout #miketyson #nes"
+ },
+ {
+  "id": "ghosts-goblins",
+  "tipo": "Curiosidade",
+  "capa": "Ghosts ’n Goblins obriga você a *zerar duas vezes*",
+  "historia": "Já é um dos jogos mais difíceis do NES. Aí você chega ao fim e descobre que *era tudo uma ilusão.*",
+  "mais": "Só na segunda volta aparece o final de verdade. *Quem aí conseguiu?*",
+  "fontes": "Mental Floss",
+  "tags": "#ghostsngoblins #capcom #nes"
+ },
+ {
+  "id": "psycho-mantis",
+  "tipo": "Easter egg",
+  "capa": "Em Metal Gear Solid, o chefe *lê o seu memory card*",
+  "historia": "Psycho Mantis diz que lê mentes e comenta *os outros jogos que você anda jogando.*",
+  "mais": "O truque: ele procura saves de jogos da Konami no seu cartão. *Em 1998, assustou muita gente.*",
+  "fontes": "GamesRadar e Digital Trends",
+  "tags": "#metalgearsolid #psychomantis #ps1"
+ },
+ {
+  "id": "the-end",
+  "tipo": "Easter egg",
+  "capa": "Dá para vencer um chefe de Metal Gear *esperando ele morrer*",
+  "historia": "The End, de Metal Gear Solid 3, é um atirador muito idoso. Salve no meio da luta *e volte uma semana depois.*",
+  "mais": "Ele terá morrido de velhice. Também funciona *adiantar o relógio do console.*",
+  "fontes": "GamesRadar",
+  "tags": "#metalgearsolid3 #kojima #ps2"
+ },
+ {
+  "id": "guy-savage",
+  "tipo": "Easter egg",
+  "capa": "Metal Gear Solid 3 esconde *um jogo de vampiros*",
+  "historia": "Depois da cena de tortura, salve, desligue e carregue de novo. *Você acorda em outro jogo.*",
+  "mais": "É o pesadelo do Snake: uma pancadaria sombria chamada *Guy Savage.*",
+  "fontes": "Digital Trends",
+  "tags": "#metalgearsolid3 #snake #ps2"
+ },
+ {
+  "id": "coracao-gta4",
+  "tipo": "Easter egg",
+  "capa": "A estátua de GTA IV tem *um coração batendo por dentro*",
+  "historia": "Vá de helicóptero até a Estátua da Felicidade e ache a porta que diz *“nenhum conteúdo escondido por aqui”.*",
+  "mais": "Suba a escada lá dentro. No alto há *um coração gigante, preso por correntes.*",
+  "fontes": "Twinfinite e GamesRadar",
+  "tags": "#gta4 #rockstargames #gta"
+ },
+ {
+  "id": "dead-space",
+  "tipo": "Easter egg",
+  "capa": "Dead Space conta o próprio final *no nome dos capítulos*",
+  "historia": "Junte a primeira letra de cada capítulo, na ordem. *A mensagem aparece em inglês.*",
+  "mais": "Alerta de spoiler: ela diz *“Nicole is dead”,* a grande revelação da história.",
+  "fontes": "Den of Geek e Twinfinite",
+  "tags": "#deadspace #ea #survivalhorror"
+ },
+ {
+  "id": "hadouken",
+  "tipo": "Easter egg",
+  "capa": "Mega Man X pode soltar *um Hadouken*",
+  "historia": "Com tudo coletado, volte à fase do tatu com a vida cheia *e repita o caminho até o fim algumas vezes.*",
+  "mais": "Surge uma cápsula com o Dr. Light vestido de Ryu. O golpe exige vida cheia *e destrói quase tudo.*",
+  "fontes": "Twinfinite",
+  "tags": "#megamanx #streetfighter #capcom"
+ },
+ {
+  "id": "ciri-cyberpunk",
+  "tipo": "Easter egg",
+  "capa": "Ciri já visitou *o mundo de Cyberpunk 2077*",
+  "historia": "Em The Witcher 3, ela descreve um lugar com metal na cabeça das pessoas *e naves voadoras.*",
+  "mais": "Cinco anos depois veio o troco: Ciri aparece na *capa de uma revista em Cyberpunk 2077.*",
+  "fontes": "GamesRadar",
+  "tags": "#thewitcher3 #cyberpunk2077 #cdprojektred"
+ },
+ {
+  "id": "day-tentacle",
+  "tipo": "Easter egg",
+  "capa": "Um clássico da LucasArts tem *outro jogo inteiro dentro*",
+  "historia": "Em Day of the Tentacle, use o computador que fica no quarto de um personagem. *Ele funciona de verdade.*",
+  "mais": "Dentro está Maniac Mansion completo, *o jogo anterior da série.*",
+  "fontes": "Wikipedia e Twinfinite",
+  "tags": "#dayofthetentacle #lucasarts #pointandclick"
+ },
+ {
+  "id": "bl2-minecraft",
+  "tipo": "Easter egg",
+  "capa": "Borderlands 2 tem *uma caverna de Minecraft*",
+  "historia": "Em Caustic Caverns, procure uma parede de blocos quadrados e *quebre com golpes corpo a corpo.*",
+  "mais": "Do outro lado há Creepers. Derrotar todos pode render *visuais em estilo Minecraft.*",
+  "fontes": "PCGamesN e GamesRadar",
+  "tags": "#borderlands2 #minecraft #gearbox"
+ },
+ {
+  "id": "fnv-geladeira",
+  "tipo": "Easter egg",
+  "capa": "Fallout: New Vegas tem *Indiana Jones na geladeira*",
+  "historia": "No deserto, abra uma geladeira caída. Dentro há *um esqueleto com um chapéu bem conhecido.*",
+  "mais": "É uma piada com o quarto filme, em que Indy sobrevive a uma bomba *escondido em uma geladeira.*",
+  "fontes": "Digital Trends",
+  "tags": "#falloutnewvegas #indianajones #obsidian"
+ },
+ {
+  "id": "hl2-gritos",
+  "tipo": "Easter egg",
+  "capa": "Os gritos em Half-Life 2 *escondem um pedido de socorro*",
+  "historia": "Os humanos dominados pelos headcrabs soltam gemidos que parecem *sem sentido.*",
+  "mais": "Toque o som de trás para frente: *eles estão implorando por ajuda.* Boa noite de sono.",
+  "fontes": "Digital Trends",
+  "tags": "#halflife2 #valve #headcrab"
+ },
+ {
+  "id": "wolf3d",
+  "tipo": "Easter egg",
+  "capa": "Wolfenstein: The New Order esconde *a primeira fase do clássico*",
+  "historia": "No esconderijo da resistência, procure um colchão no chão *e deite para dormir.*",
+  "mais": "Você entra em um pesadelo com a fase de Wolfenstein 3D, *com os inimigos antigos.*",
+  "fontes": "PCGamesN",
+  "tags": "#wolfenstein #bethesda #fps"
+ },
+ {
+  "id": "re2-rebecca",
+  "tipo": "Easter egg",
+  "capa": "Resident Evil 2 pede paciência: *mexa 50 vezes na mesa*",
+  "historia": "Na sala dos S.T.A.R.S., examine a mesa do Wesker *cerca de 50 vezes.*",
+  "mais": "Você ganha um filme fotográfico. Revelado, mostra *Rebecca Chambers, do primeiro jogo.*",
+  "fontes": "GamesRadar",
+  "tags": "#residentevil2 #wesker #capcom"
+ },
+ {
+  "id": "gtav-thelma",
+  "tipo": "Easter egg",
+  "capa": "GTA V recria o final de *Thelma e Louise*",
+  "historia": "Sobrevoe o Raton Canyon de helicóptero, *entre 19h e 20h no jogo.*",
+  "mais": "Se der sorte, um conversível fugindo da polícia *despenca do penhasco,* igual ao filme.",
+  "fontes": "Den of Geek",
+  "tags": "#gtav #rockstargames #cinema"
+ },
+ {
+  "id": "uncharted3-jornal",
+  "tipo": "Easter egg",
+  "capa": "Uncharted 3 mostrou The Last of Us *antes do anúncio*",
+  "historia": "Em um bar, há um jornal com a manchete sobre *um fungo mortal.*",
+  "mais": "O estúdio achava que o jogo novo já teria sido revelado. *Não tinha, e pouca gente entendeu.*",
+  "fontes": "GamesRadar e Den of Geek",
+  "tags": "#uncharted3 #thelastofus #naughtydog"
+ },
+ {
+  "id": "sotn-cd",
+  "tipo": "Easter egg",
+  "capa": "Coloque Castlevania em um aparelho de som *e ouça Alucard*",
+  "historia": "No disco de PS1 de Symphony of the Night, *pule para a faixa 2.*",
+  "mais": "Alucard avisa que aquilo é um disco de PlayStation. Depois, *toca uma música escondida.*",
+  "fontes": "Den of Geek",
+  "tags": "#castlevania #alucard #ps1"
+ },
+ {
+  "id": "nuketown",
+  "tipo": "Easter egg",
+  "capa": "Black Ops 2 esconde *jogos de Atari*",
+  "historia": "No mapa Nuketown 2025, arranque a cabeça de todos os manequins *bem rápido, no início da partida.*",
+  "mais": "A TV do centro do mapa passa a rodar *clássicos do Atari 2600.*",
+  "fontes": "Den of Geek e Twinfinite",
+  "tags": "#blackops2 #callofduty #atari"
+ },
+ {
+  "id": "witcher2-altair",
+  "tipo": "Easter egg",
+  "capa": "The Witcher 2 zoa *Assassin’s Creed*",
+  "historia": "No prólogo, perto das balistas, há um corpo de manto branco *ao lado de um monte de feno.*",
+  "mais": "É uma piada com Altair: desta vez, *o salto de fé deu errado.*",
+  "fontes": "PCGamesN e Digital Trends",
+  "tags": "#thewitcher2 #assassinscreed #cdprojektred"
+ },
+ {
+  "id": "ac3-peru",
+  "tipo": "Easter egg",
+  "capa": "Assassin’s Creed III tem *um peru assassino*",
+  "historia": "Na fazenda, atraia um peru com comida *e digite o Konami Code.*",
+  "mais": "A ave ganha o capuz da ordem dos Assassinos. *Ela não ajuda em nada, mas fica ótima.*",
+  "fontes": "Digital Trends",
+  "tags": "#assassinscreed3 #konamicode #ubisoft"
+ },
+ {
+  "id": "hitman3-ovni",
+  "tipo": "Easter egg",
+  "capa": "Hitman 3 pode terminar com *o Agente 47 abduzido*",
+  "historia": "Em Berlim, fotografe um grafite de OVNI, elimine os alvos *e ache o telefone do posto de gasolina.*",
+  "mais": "Disque 1993. *Um disco voador leva você embora,* e a missão acaba.",
+  "fontes": "GamesRadar e Den of Geek",
+  "tags": "#hitman3 #agente47 #iointeractive"
+ },
+ {
+  "id": "timesplitters",
+  "tipo": "Easter egg",
+  "capa": "Homefront: The Revolution guarda *TimeSplitters 2 inteiro*",
+  "historia": "Dentro do jogo há um fliperama. Com um código especial, ele abre *o clássico completo de 2002.*",
+  "mais": "Quem colocou foi um programador do estúdio. *O segredo do código demorou anos para aparecer.*",
+  "fontes": "Wikipedia",
+  "tags": "#timesplitters2 #homefront #fps"
+ },
+ {
+  "id": "whimsyshire",
+  "tipo": "Easter egg",
+  "capa": "Diablo III tem uma fase com *unicórnios assassinos*",
+  "historia": "Fãs reclamaram que o jogo estava colorido demais. A Blizzard respondeu com *Whimsyshire.*",
+  "mais": "É um mundo de arco-íris e nuvens sorridentes, cheio de *unicórnios que querem matar você.*",
+  "fontes": "Digital Trends e Trusted Reviews",
+  "tags": "#diablo3 #blizzard #whimsyshire"
+ },
+ {
+  "id": "saints-coelho",
+  "tipo": "Easter egg",
+  "capa": "Um coelho gigante sai do mar *em Saints Row 2*",
+  "historia": "Vá de barco até a ilha secreta e *navegue perto da costa.*",
+  "mais": "Um coelho roxo enorme emerge da água. *Ele voltou nos jogos seguintes da série.*",
+  "fontes": "PCGamesN",
+  "tags": "#saintsrow2 #saintsrow #volition"
+ },
+ {
+  "id": "sonic-cd",
+  "tipo": "Easter egg",
+  "capa": "Sonic CD esconde *uma tela assustadora*",
+  "historia": "No teste de som, escolha os números *46, 12 e 25.*",
+  "mais": "Aparece um Sonic de rosto estranho, com música sinistra. *Traumatizou muita criança dos anos 90.*",
+  "fontes": "Twinfinite",
+  "tags": "#soniccd #sega #sonic"
+ },
+ {
+  "id": "totaka",
+  "tipo": "Easter egg",
+  "capa": "Uma mesma musiquinha está escondida em *mais de 20 jogos da Nintendo*",
+  "historia": "O compositor Kazumi Totaka coloca a mesma melodia curta *nos jogos em que trabalha.*",
+  "mais": "Em Animal Crossing, peça “K.K. Song” ao cachorro K.K. *em um sábado à noite.*",
+  "fontes": "Twinfinite",
+  "tags": "#nintendo #animalcrossing #totaka"
+ },
+ {
+  "id": "dkc2-lixo",
+  "tipo": "Easter egg",
+  "capa": "Donkey Kong Country 2 *jogou o Sonic no lixo*",
+  "historia": "Na tela dos heróis dos videogames do Cranky, *repare no canto, perto da lixeira.*",
+  "mais": "Estão ali os tênis do Sonic e a arma do Earthworm Jim, junto de uma placa: *“sem chance”.*",
+  "fontes": "Twinfinite",
+  "tags": "#donkeykongcountry2 #sonic #rare"
+ },
+ {
+  "id": "brawl-codec",
+  "tipo": "Easter egg",
+  "capa": "Snake liga para falar mal dos lutadores *em Smash Bros. Brawl*",
+  "historia": "Jogue com Snake na fase Shadow Moses Island e *dê um toque rápido na provocação para baixo.*",
+  "mais": "Ele chama a equipe pelo rádio, como em Metal Gear. *Há uma conversa para cada lutador.*",
+  "fontes": "Twinfinite",
+  "tags": "#smashbros #metalgear #nintendo"
+ },
+ {
+  "id": "cake-is-a-lie",
+  "tipo": "Easter egg",
+  "capa": "“O bolo é mentira” estava *escrito na parede*",
+  "historia": "Em Portal, há salas escondidas atrás dos laboratórios, *cheias de rabiscos.*",
+  "mais": "São do cientista Doug Rattmann, que tentava avisar você. *A frase virou um dos maiores memes dos games.*",
+  "fontes": "PCGamesN",
+  "tags": "#portal #valve #thecakeisalie"
+ },
+ {
+  "id": "sala-gaben",
+  "tipo": "Easter egg",
+  "capa": "Half-Life tem uma sala *forrada com o rosto do Gabe Newell*",
+  "historia": "Ela é escura. *Ligue a lanterna do traje* e olhe em volta.",
+  "mais": "Paredes, chão e teto estão cobertos por fotos do fundador da Valve. *Medo define.*",
+  "fontes": "PCGamesN",
+  "tags": "#halflife #valve #gabenewell"
+ },
+ {
+  "id": "pinatas",
+  "tipo": "Easter egg",
+  "capa": "The Last of Us tem *Nathan Drake de papel*",
+  "historia": "Em Pittsburgh, entre no apartamento cheio de brinquedos *e olhe para as piñatas.*",
+  "mais": "Estão lá Nathan Drake, Jak e Daxter, *heróis de outros jogos do estúdio.*",
+  "fontes": "GamesRadar e Overclockers UK",
+  "tags": "#thelastofus #naughtydog #uncharted"
+ },
+ {
+  "id": "noob-saibot",
+  "tipo": "Easter egg",
+  "capa": "Noob Saibot é *um nome ao contrário*",
+  "historia": "O lutador secreto de Mortal Kombat II leva os sobrenomes dos criadores: *Ed Boon e John Tobias.*",
+  "mais": "Leia de trás para frente: Tobias, Boon. Para enfrentar o ninja, era preciso *vencer 50 lutas seguidas.*",
+  "fontes": "Den of Geek",
+  "tags": "#mortalkombat #noobsaibot #arcade"
+ },
+ {
+  "id": "ermac",
+  "tipo": "Easter egg",
+  "capa": "Ermac nasceu de *um boato de fliperama*",
+  "historia": "No primeiro Mortal Kombat, uma tela técnica mostrava a palavra ERMACS. *Os fãs juraram que era um lutador secreto.*",
+  "mais": "Era só abreviação de “error macros”. O boato cresceu tanto que *ele virou personagem de verdade.*",
+  "fontes": "Den of Geek",
+  "tags": "#mortalkombat #ermac #arcade"
+ },
+ {
+  "id": "starship-1",
+  "tipo": "Easter egg",
+  "capa": "Um segredo de 1977 levou *40 anos para ser revelado*",
+  "historia": "No fliperama Starship 1, da Atari, os controles na ordem certa mostram a mensagem *“Hi Ron!”.*",
+  "mais": "É um oi do criador, Ron Milner, para ele mesmo. O truque só foi divulgado *em 2017.*",
+  "fontes": "Wikipedia",
+  "tags": "#atari #arcade #retrogaming"
+ },
+ {
+  "id": "moonlander",
+  "tipo": "Easter egg",
+  "capa": "Dava para achar um McDonald’s *na Lua em 1973*",
+  "historia": "Em Moonlander, você pousava um módulo lunar. Quem voasse longe para o lado *encontrava a lanchonete.*",
+  "mais": "Se pousasse ao lado, o astronauta ia até lá. É *o easter egg mais antigo conhecido* nos videogames.",
+  "fontes": "Wikipedia",
+  "tags": "#retrogaming #easteregg #mcdonalds"
+ },
+ {
+  "id": "sonic-3d-soco",
+  "tipo": "Easter egg",
+  "capa": "Sonic 3D Blast abre um menu secreto *se você bater no cartucho*",
+  "historia": "No Mega Drive, um tapa na lateral da fita durante o jogo leva *à seleção de fases.*",
+  "mais": "Não era magia: o criador fez o jogo mostrar esse menu *sempre que desse um erro grave.*",
+  "fontes": "Wikipedia",
+  "tags": "#sonic #megadrive #sega"
+ },
+ {
+  "id": "lua-san-andreas",
+  "tipo": "Easter egg",
+  "capa": "Em GTA San Andreas, *atire na lua*",
+  "historia": "Pegue um rifle de precisão, mire na lua *e dispare várias vezes.*",
+  "mais": "Ela cresce até voltar ao tamanho pequeno. Era um teste da equipe de arte *que ninguém removeu.*",
+  "fontes": "GTABase",
+  "tags": "#gtasanandreas #gta #rockstargames"
+ },
+ {
+  "id": "jar-jar",
+  "tipo": "Easter egg",
+  "capa": "Star Wars: The Force Unleashed *congelou o Jar Jar Binks*",
+  "historia": "Na sala de troféus da fase de Kashyyyk, *olhe bem para as paredes.*",
+  "mais": "Jar Jar está preso em carbonita, igual ao Han Solo. *Muito fã de Star Wars aplaudiu.*",
+  "fontes": "Den of Geek",
+  "tags": "#starwars #jarjarbinks #theforceunleashed"
+ },
+ {
+  "id": "halo4-conan",
+  "tipo": "Easter egg",
+  "capa": "Halo 4 tem a voz de *um apresentador famoso*",
+  "historia": "Na missão Shutdown, fique parado perto de *dois funcionários do hangar.*",
+  "mais": "As vozes são de Conan O’Brien e Andy Richter, que gravaram a conversa *para um quadro de TV.*",
+  "fontes": "Game Informer",
+  "tags": "#halo4 #xbox #halo"
+ },
+ {
+  "id": "jill-sandwich",
+  "tipo": "Easter egg",
+  "capa": "Dead Rising abriu a lanchonete *da pior piada de Resident Evil*",
+  "historia": "No shopping há uma loja chamada *Jill’s Sandwiches.*",
+  "mais": "No primeiro Resident Evil, Jill quase é esmagada pelo teto e ouve que ia virar *“um sanduíche de Jill”.*",
+  "fontes": "Twinfinite e Digital Trends",
+  "tags": "#deadrising #residentevil #capcom"
+ }
+]
