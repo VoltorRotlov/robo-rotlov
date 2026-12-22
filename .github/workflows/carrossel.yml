@@ -1,7 +1,7 @@
 name: Carrossel do Instagram
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "3-59/10 * * * *"   # tenta a cada 10 minutos (o GitHub costuma atrasar)
   workflow_dispatch:
     inputs:
       modo:
@@ -20,8 +20,14 @@ jobs:
   robo:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:            # até 3 matérias por rodada, uma depois da outra
+      max-parallel: 1
+      matrix:
+        vez: ${{ fromJSON((inputs.modo || 'normal') == 'normal' && '[1,2,3]' || '[1]') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -51,9 +57,18 @@ jobs:
         run: |
           git config user.name "robo-rotlov"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || { git commit -qm "Slides de matéria nova"; git pull -q --rebase; git push -q; }
-          echo "URL_SLIDES=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/slides" >> "$GITHUB_ENV"
+          git add -A -- . ':!slides'
+          git diff --cached --quiet || { git commit -qm "Preparando matéria nova"; git pull -q --rebase --autostash; git push -q; }
+          # As imagens vão para um ramo à parte, sempre trocado, para o repositório não inchar
+          P=$(jq -r .pasta pendente.json 2>/dev/null || true)
+          if [ -n "$P" ] && [ -d "slides/$P" ]; then
+            export GIT_INDEX_FILE="$RUNNER_TEMP/imagens.index"
+            git add -f "slides/$P"
+            C=$(git commit-tree "$(git write-tree)" -m "Imagens do post atual")
+            unset GIT_INDEX_FILE
+            git push -qf origin "$C:refs/heads/imagens"
+            echo "URL_SLIDES=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$C/slides" >> "$GITHUB_ENV"
+          fi
       - name: Publicar no Instagram
         if: steps.v.outputs.tem == 'sim' && env.MODO != 'previa'
         env:
@@ -62,5 +77,5 @@ jobs:
       - name: Registrar o resultado
         if: steps.v.outputs.tem == 'sim' && env.MODO != 'previa'
         run: |
-          git add -A
-          git diff --cached --quiet || { git commit -qm "Publicado no Instagram"; git pull -q --rebase; git push -q; }
+          git add -A -- . ':!slides'
+          git diff --cached --quiet || { git commit -qm "Publicado no Instagram"; git pull -q --rebase --autostash; git push -q; }

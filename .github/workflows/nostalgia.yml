@@ -1,7 +1,11 @@
 name: Post extra das 18h
 on:
   schedule:
-    - cron: "50 20 * * *"   # 17h50 em Brasília, para sair perto das 18h
+    # 17h43 em Brasília e novas tentativas até 20h13, porque o GitHub atrasa ou pula. Só sai um por dia.
+    - cron: "43 20 * * *"
+    - cron: "13,43 21 * * *"
+    - cron: "13,43 22 * * *"
+    - cron: "13 23 * * *"
   workflow_dispatch:
     inputs:
       modo:
@@ -28,6 +32,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -49,9 +55,18 @@ jobs:
         run: |
           git config user.name "robo-rotlov"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || { git commit -qm "Slides do post extra"; git pull -q --rebase; git push -q; }
-          echo "URL_SLIDES=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$(git rev-parse HEAD)/slides" >> "$GITHUB_ENV"
+          git add -A -- . ':!slides'
+          git diff --cached --quiet || { git commit -qm "Preparando post extra"; git pull -q --rebase --autostash; git push -q; }
+          # As imagens vão para um ramo à parte, sempre trocado, para o repositório não inchar
+          P=$(jq -r .pasta pendente.json 2>/dev/null || true)
+          if [ -n "$P" ] && [ -d "slides/$P" ]; then
+            export GIT_INDEX_FILE="$RUNNER_TEMP/imagens.index"
+            git add -f "slides/$P"
+            C=$(git commit-tree "$(git write-tree)" -m "Imagens do post atual")
+            unset GIT_INDEX_FILE
+            git push -qf origin "$C:refs/heads/imagens"
+            echo "URL_SLIDES=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/$C/slides" >> "$GITHUB_ENV"
+          fi
       - name: Publicar no Instagram
         if: env.MODO != 'previa'
         env:
@@ -60,5 +75,5 @@ jobs:
       - name: Registrar o resultado
         if: env.MODO != 'previa'
         run: |
-          git add -A
-          git diff --cached --quiet || { git commit -qm "Post extra publicado"; git pull -q --rebase; git push -q; }
+          git add -A -- . ':!slides'
+          git diff --cached --quiet || { git commit -qm "Post extra publicado"; git pull -q --rebase --autostash; git push -q; }
