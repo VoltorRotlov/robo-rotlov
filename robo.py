@@ -87,6 +87,8 @@ LIXO = re.compile(r"^(confira|veja|assista|fonte|via|leia (tamb[ée]m|mais)|saib
 H2_GENERICO = re.compile(r"^(conclus[ãa]o|fontes?|introdu[çc][ãa]o|resumo|perguntas frequentes|faq|v[íi]deo|"
                          r"(confira|veja|assista|leia)\b.*)[:.!]?$", re.I)
 
+PERGUNTA = re.compile(r"\?\s*$|^(o que|quando|como|quem|qual|quais|por ?qu[eê]|onde|de onde|quanto|existe|vale a pena)\b", re.I)
+
 
 def frases(t):
     return [f.strip() for f in re.split(r"(?<=[.!?])\s+(?=[\"“A-ZÀ-Ý0-9])", t) if f.strip()]
@@ -103,19 +105,32 @@ def analisar(e):
     texto = [t for k, t in x.blocos if k in ("p", "div") and len(t) > 50 and not CREDITO.match(t) and not LIXO.match(t)]
 
     lead = ""
-    for f in frases(texto[0]) if texto else []:
-        if lead and len(lead) + len(f) > 230:
+    for f in [f for p in texto[:2] for f in frases(p)]:
+        if lead and (len(lead) > 140 or len(lead) + len(f) > 230):
             break
         lead = f"{lead} {f}".strip()
     lead = encurtar(lead, 260)
 
-    # Resumo: os subtítulos contam a matéria; sem eles, itens de lista; por fim, frases do texto.
-    topicos = [t.rstrip(".:") for k, t in x.blocos if k in ("h2", "h3") and not H2_GENERICO.match(t)]
+    # Resumo: cada subtítulo vira um tópico. Se ele for uma pergunta, entra a resposta (texto logo abaixo).
+    topicos = []
+    for i, (k, t) in enumerate(x.blocos):
+        if k not in ("h2", "h3") or H2_GENERICO.match(t):
+            continue
+        if PERGUNTA.search(t):
+            secao = []
+            for k2, t2 in x.blocos[i + 1:]:
+                if k2 in ("h2", "h3"):
+                    break
+                if k2 != "blockquote" and not CREDITO.match(t2) and not LIXO.match(t2):
+                    secao += [f for f in frases(t2) if len(f) > 25 and not f.endswith("?") and f not in lead and f not in topicos]
+            t = next((f for f in secao if len(f) <= 150), secao[0] if secao else "")
+        if t:
+            topicos.append(t.rstrip(".:"))
     if len(topicos) < 3:
         topicos = [t for k, t in x.blocos if k == "li" and 8 < len(t) < 160]
     if len(topicos) < 3:
         topicos = [f.rstrip(".") for t in texto[1:] for f in frases(t)[:1] if len(f) <= 110]
-    topicos = [encurtar(t, 95) for t in topicos[:5]]
+    topicos = [encurtar(t, 150) for t in topicos[:5]]
 
     cats = [c["term"] for c in e.get("category", [])]
     junto = " ".join(cats).lower()
@@ -179,7 +194,7 @@ def escolher():
 
 
 # ---------- desenho ----------
-LIGA = {"para", "com", "em", "no", "na", "nos", "nas", "por", "de", "do", "da", "dos", "das", "que", "e", "ao", "à", "sobre"}
+LIGA = {"para", "com", "em", "no", "na", "nos", "nas", "por", "de", "do", "da", "dos", "das", "que", "e", "ao", "à", "sobre", "entre"}
 
 def destacar(t, tag="em"):
     """Pinta de amarelo o final do texto, começando depois de uma palavra de ligação."""
@@ -189,7 +204,8 @@ def destacar(t, tag="em"):
     pos, soma, total = [], 0, len(t)
     for i, w in enumerate(p):
         pos.append(soma / total); soma += len(w) + 1
-    faixa = [i for i in range(1, len(p)) if .45 <= pos[i] <= .78]
+    faixa = [i for i in range(1, len(p)) if .45 <= pos[i] <= .78
+             and not (i > 1 and p[i-1].lower() == "de" and p[i-2].isdigit())]   # não parte "22 de dezembro"
     corte = (next((i for i in faixa if p[i-1][-1] in ":!?–—"), None)
              or next((i for i in faixa if p[i-1].lower() in LIGA and p[i].lower() not in LIGA), None)
              or min(range(1, len(p)), key=lambda i: abs(pos[i] - .6)))
@@ -228,11 +244,25 @@ AJUSTE = """()=>{for(const e of document.querySelectorAll('[data-max]')){
  let s=parseFloat(getComputedStyle(e).fontSize);
  while(e.scrollHeight>+e.dataset.max&&s>26){s-=2;e.style.fontSize=s+'px'}}}"""
 
+def proporcao(uri):
+    from PIL import Image
+    from urllib.parse import unquote, urlparse
+    with Image.open(unquote(urlparse(uri).path)) as im:
+        return im.width / im.height
+
 def montar(m, capa, extras, thumb):
     s = []
-    fundo = (f'<div class=foto style="position:absolute;left:0;top:0;width:1080px;height:900px;background-image:url({capa})"></div>' if capa else "")
+    deitada = capa and proporcao(capa) >= 1.3
+    if deitada:      # foto inteira, sem cortar, com ela mesma desfocada atrás e o respingo por baixo
+        alt = min(700, round(1080 / proporcao(capa)))
+        fundo = (f'<div class=foto style="position:absolute;left:-60px;top:-60px;width:1200px;height:880px;background-image:url({capa});filter:blur(28px) brightness(.45)"></div>'
+                 f'<div class=foto style="position:absolute;left:0;top:140px;width:1080px;height:{alt}px;z-index:2;background-image:url({capa})"></div>')
+        inicio, meio = 140 + alt - 260, 2
+    else:
+        fundo = f'<div class=foto style="position:absolute;left:0;top:0;width:1080px;height:900px;background-image:url({capa})"></div>' if capa else ""
+        inicio, meio = 300, 0
     s.append(("capa", fundo + f"""<div style="position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0))"></div>
-<div style="position:absolute;left:0;right:0;top:300px;height:640px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.93) 70%,#000 100%)"></div>
+<div style="position:absolute;left:0;right:0;top:{inicio}px;height:{950-inicio}px;z-index:{meio};background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.93) 70%,#000 100%)"></div>
 <div style="position:absolute;left:60px;right:60px;bottom:215px;z-index:3"><span class=tag>{m['etiqueta']}</span>
 <h1 data-max=390 style="font-size:74px;margin-top:22px;text-shadow:0 3px 20px rgba(0,0,0,.85)">{destacar(m['titulo'])}</h1></div>"""))
     if m["lead"]:
