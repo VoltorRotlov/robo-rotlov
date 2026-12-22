@@ -251,8 +251,7 @@ def proporcao(uri):
     with Image.open(unquote(urlparse(uri).path)) as im:
         return im.width / im.height
 
-def montar(m, capa, extras, thumb):
-    s = []
+def fundo_capa(capa):
     deitada = capa and proporcao(capa) >= 1.3
     if deitada:      # foto inteira, sem cortar, com ela mesma desfocada atrás e o respingo por baixo
         alt = min(700, round(1080 / proporcao(capa)))
@@ -262,9 +261,13 @@ def montar(m, capa, extras, thumb):
     else:
         fundo = f'<div class=foto style="position:absolute;left:0;top:0;width:1080px;height:900px;background-image:url({capa})"></div>' if capa else ""
         inicio, meio = 300, 0
-    s.append(("capa", fundo + f"""<div style="position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0))"></div>
+    return fundo + f"""<div style="position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0))"></div>
 <div style="position:absolute;left:0;right:0;top:{inicio}px;height:{950-inicio}px;z-index:{meio};background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.6) 38%,rgba(0,0,0,.93) 70%,#000 100%)"></div>
-<div style="position:absolute;left:60px;right:60px;bottom:215px;z-index:3"><span class=tag>{m['etiqueta']}</span>
+"""
+
+def montar(m, capa, extras, thumb):
+    s = []
+    s.append(("capa", fundo_capa(capa) + f"""<div style="position:absolute;left:60px;right:60px;bottom:215px;z-index:3"><span class=tag>{m['etiqueta']}</span>
 <h1 data-max=390 style="font-size:74px;margin-top:22px;text-shadow:0 3px 20px rgba(0,0,0,.85)">{destacar(m['titulo'])}</h1></div>"""))
     if m["lead"]:
         s.append(("", f"""<div class=meio><div><span class=tag>O que rolou</span><div class=lead data-max=800 style="font-size:74px;font-weight:800;line-height:1.16;margin-top:40px;border-left:16px solid {Y};padding-left:36px">{destacar_lead(m['lead'])}</div></div></div>"""))
@@ -280,13 +283,20 @@ def montar(m, capa, extras, thumb):
         s.append(("", f"""<div class=foto style="position:absolute;left:60px;right:60px;top:300px;height:540px;background-image:url({thumb})"></div>
 <div style="position:absolute;left:50%;top:500px;margin-left:-70px;width:140px;height:140px;border-radius:50%;background:{Y};display:flex;align-items:center;justify-content:center;z-index:3"><div style="border-left:50px solid #000;border-top:32px solid transparent;border-bottom:32px solid transparent;margin-left:12px"></div></div>
 <div style="position:absolute;left:60px;right:60px;top:890px"><h1 style="font-size:60px">Veja o <em>vídeo</em> completo<br>na matéria</h1></div>"""))
-    s.append(("fim", """<div style="position:absolute;left:60px;right:60px;top:380px"><h1 style="font-size:100px">Leia isso e <span style="background:#000;color:#fff;padding:0 14px">muito mais</span> em</h1>
+    s.append(FIM)
+    return embrulhar(s)
+
+FIM = ("fim", """<div style="position:absolute;left:60px;right:60px;top:380px"><h1 style="font-size:100px">Leia isso e <span style="background:#000;color:#fff;padding:0 14px">muito mais</span> em</h1>
 <div style="display:inline-block;background:#000;color:#fff;font-size:76px;font-weight:800;font-style:italic;margin-top:34px;padding:6px 26px;letter-spacing:-1px;transform:skewX(-8deg)"><span style="display:inline-block;transform:skewX(8deg)">ROTLOV.COM.BR</span></div>
-<div style="font-size:34px;font-weight:800;margin-top:50px">Siga @portalrotlov &bull; Comunidade no Discord</div></div>"""))
+<div style="font-size:34px;font-weight:800;margin-top:50px">Siga @portalrotlov &bull; Comunidade no Discord</div></div>""")
+
+def embrulhar(s):
     n = len(s)
     return [f"<!doctype html><html><head><meta charset=utf-8><style>{css()}</style></head><body class='{c}'><div class=corner></div>{b}"
             f"<div class=logo><span>ROTLOV</span></div><div class=foot><span>@portalrotlov</span><b>{'Deslize &rarr;' if i == 1 else f'{i}/{n}'}</b></div><div class=strip></div></body></html>"
             for i, (c, b) in enumerate(s, 1)]
+
+FIM_GERAL = ("fim", FIM[1].replace("Leia isso e", "Tem"))
 
 def baixar(url, tmp, larg_min=400):
     from PIL import Image
@@ -304,21 +314,33 @@ def baixar(url, tmp, larg_min=400):
         print("Imagem ignorada:", type(ex).__name__)
         return None
 
+GENERICAS = {"noticias", "notícias", "notícia", "indústria", "industria", "vídeos", "videos", "vídeo", "campeonatos", "geral", "destaque", "games", "jogos"}
+
 def legenda(m):
     tags = []
-    for c in ["rotlov"] + [c for c in m["cats"] if c.lower() not in ("noticias", "notícias", "indústria")] + ["games"]:
+    for c in ["rotlov"] + [c for c in m["cats"] if c.lower() not in GENERICAS] + ["games"]:
         h = "#" + re.sub(r"[^\w]", "", c.lower())
         if len(h) > 2 and h not in tags:
             tags.append(h)
     partes = [m["titulo"], m["lead"], "👉 Leia a matéria completa em rotlov.com.br", f"📷 {m['credito']}" if m["credito"] else "", " ".join(tags[:5])]
     return "\n\n".join(p for p in partes if p)[:2200]
 
+def desenhar(paginas, destino, tmp):
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1350})
+        for i, h in enumerate(paginas, 1):
+            f = tmp / f"{i}.html"; f.write_text(h, "utf8")
+            pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready.then(()=>1)"); pg.evaluate(AJUSTE)
+            Image.open(io.BytesIO(pg.screenshot())).convert("RGB").save(destino / f"{i}.jpg", quality=92)
+        b.close()
+    shutil.rmtree(tmp)
+
 def gerar():
     e = escolher()
     if not e:
         return
-    from playwright.sync_api import sync_playwright
-    from PIL import Image
     m = analisar(e)
     nome = agora().strftime("%Y%m%d") + "-" + hashlib.md5(m["id"].encode()).hexdigest()[:8]
     destino, tmp = RAIZ / "slides" / nome, RAIZ / ".tmp"
@@ -329,14 +351,7 @@ def gerar():
     if m["video"]:
         thumb = baixar(f"{YT}/{m['video']}/maxresdefault.jpg", tmp) or baixar(f"{YT}/{m['video']}/hqdefault.jpg", tmp)
     paginas = montar(m, fotos[0] if fotos else thumb, fotos[1:4], thumb)
-    with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1350})
-        for i, h in enumerate(paginas, 1):
-            f = tmp / f"{i}.html"; f.write_text(h, "utf8")
-            pg.goto(f.as_uri()); pg.evaluate("document.fonts.ready.then(()=>1)"); pg.evaluate(AJUSTE)
-            Image.open(io.BytesIO(pg.screenshot())).convert("RGB").save(destino / f"{i}.jpg", quality=92)
-        b.close()
-    shutil.rmtree(tmp)
+    desenhar(paginas, destino, tmp)
     leg = legenda(m)
     (destino / "legenda.txt").write_text(leg, "utf8")
     print(f"{len(paginas)} slides: {m['titulo']}")
