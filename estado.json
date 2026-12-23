@@ -393,7 +393,19 @@
    "titulo": "molodoy, AWP da FURIA, foi eleito MVP do Major de Singapura e seguiu jogando depois do torneio",
    "quando": "2026-12-23T21:02:03.410477+00:00",
    "media_id": "17888670783526593"
+  },
+  "extra-2026-12-23": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Heretic: Shadow of the Serpent Riders faz 32 anos hoje!",
+   "quando": "2026-12-23T21:16:31.253702+00:00"
   }
  },
- "escolhas": 1
+ "escolhas": 1,
+ "nostalgia": [
+  "21371"
+ ],
+ "antes": {
+  "escolhas": 1
+ }
 }
