@@ -1,12 +1,15 @@
 """Post diário extra do Rotlov, às 18h.
 
-  seg, qua, sex  nostalgia          ter  escolha só um      sáb  zerou ou largou?
-  qui            curiosidade        dom  easter egg         (os dois vêm da fila.json)
+  seg  nostalgia        ter  escolha só um     qua  inventário
+  qui  curiosidade      sex  evolução e cutscene, uma semana cada
+  sáb  zerou ou largou? dom  easter egg
+
+  Listas: fila.json (curiosidade e easter egg), evolucao.txt e cutscene.txt. Quando uma acaba, recomeça pela mais antiga.
 
   python extra.py gerar     monta o post do dia
   python extra.py publicar  envia ao Instagram
 """
-import datetime as dt, html, os, random, shutil, sys
+import datetime as dt, hashlib, html, os, random, re, shutil, sys, unicodedata
 import requests
 import robo
 from robo import Y
@@ -124,7 +127,7 @@ def slides_fila(p):
 
 
 # ---------- montagem do post do dia ----------
-SEMANA = ["nostalgia", "escolha", "nostalgia", "curiosidade", "nostalgia", "zerou", "easter-egg"]   # segunda a domingo
+SEMANA = ["nostalgia", "escolha", "inventario", "curiosidade", "alterna", "zerou", "easter-egg"]   # segunda a domingo
 TEMAS = [("Clássicos de 2004.", {"dates": "2004-01-02,2004-12-31"}), ("Jogos de corrida.", {"genres": "racing"}), ("Jogos de PS2.", {"platforms": 15}),
          ("Clássicos de 2007.", {"dates": "2007-01-02,2007-12-31"}), ("Jogos de luta.", {"genres": "fighting"}), ("Jogos de PS1.", {"platforms": 27}),
          ("Clássicos de 2011.", {"dates": "2011-01-02,2011-12-31"}), ("RPGs.", {"genres": "role-playing-games-rpg"}), ("Jogos de Super Nintendo.", {"platforms": 79}),
@@ -192,6 +195,137 @@ def post_zerou(estado, tmp):
                         "📷 Imagem: RAWG", f"#rotlov {tag} #games #gamer #backlog")
     return None
 
+# ---------- inventário, evolução e cutscene ----------
+def limpo(t):
+    t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", " ", t.replace("'", "")).strip()
+
+def imagem_do_jogo(nome, ano, tmp):
+    """Imagem do jogo certo, conferindo o nome e o ano. Na dúvida, nenhuma."""
+    alvo = limpo(nome)
+    lista = [j for j in bons(api("games", search=nome, page_size=20).get("results", [])) if j.get("released") and abs(int(j["released"][:4]) - ano) <= 2]
+    certos = [j for j in lista if limpo(re.sub(r"\(.*?\)", "", j["name"])) == alvo] or [j for j in lista if limpo(j["name"]).startswith(alvo + " ")]
+    return robo.baixar(max(certos, key=lambda j: j.get("added", 0))["background_image"], tmp) if certos else None
+
+def linhas(arquivo):
+    p = robo.RAIZ / arquivo
+    return [l.strip() for l in p.read_text("utf8").splitlines() if l.strip() and not l.startswith("#")] if p.exists() else []
+
+def ordem(arquivo, usados):
+    """Primeiro as que nunca saíram, em ordem embaralhada fixa; depois as mais antigas."""
+    ch = lambda l: hashlib.md5(l.encode()).hexdigest()[:10]
+    return [(ch(l), l) for l in sorted(linhas(arquivo), key=lambda l: (usados.get(ch(l), ""), ch(l)))]
+
+def post_unico(corpo, rodape):
+    return [robo.embrulhar([("", corpo)])[0].replace("Deslize &rarr;", rodape)]
+
+INVENTARIO = [(f"Jogos de {a}", {"dates": f"{a}-01-02,{a}-12-31"}) for a in (2004, 2013, 1998, 2009, 2017, 2001, 2011, 2007, 2015, 1999, 2005, 2018, 2002, 2010, 2020, 2006, 2016, 2000, 2012, 2008, 2019, 2003, 2014, 2021, 1997, 2022)]
+INVENTARIO_B = [("Jogos de PS2", {"platforms": 15}), ("Jogos de terror", {"tags": "survival-horror"}), ("Jogos de corrida", {"genres": "racing"}), ("Jogos de PS1", {"platforms": 27}),
+                ("Jogos de luta", {"genres": "fighting"}), ("Jogos de Super Nintendo", {"platforms": 79}), ("Mundo aberto", {"tags": "open-world"}), ("Jogos de Xbox 360", {"platforms": 14}),
+                ("RPGs", {"genres": "role-playing-games-rpg"}), ("Jogos de Nintendo 64", {"platforms": 83}), ("Jogos de tiro", {"genres": "shooter"}), ("Jogos de PS3", {"platforms": 16}),
+                ("Jogos indie", {"genres": "indie"}), ("Jogos de Mega Drive", {"platforms": 167}), ("Jogos de zumbi", {"tags": "zombies"}), ("Jogos de GameCube", {"platforms": 105}),
+                ("Jogos de estratégia", {"genres": "strategy"}), ("Jogos de Wii", {"platforms": 11}), ("Jogos de plataforma", {"genres": "platformer"}), ("Jogos de PSP", {"platforms": 17}),
+                ("Jogos de esporte", {"genres": "sports"}), ("Jogos de PS4", {"platforms": 18}), ("Jogos de furtividade", {"tags": "stealth"}), ("Jogos de Nintendo Switch", {"platforms": 7}),
+                ("Clássicos do PC", {"platforms": 4, "dates": "1990-01-01,2009-12-31"}), ("Jogos de Game Boy Advance", {"platforms": 24})]
+INVENTARIO = [t for par in zip(INVENTARIO, INVENTARIO_B) for t in par]      # 52 temas: um ano sem repetir tema
+
+def slides_inventario(tema, jogos):
+    cel = "".join(f"""<div class=foto style="position:relative;border:5px solid {Y};background-image:url({i})"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 45%,rgba(0,0,0,.95))"></div>
+<div style="position:absolute;right:12px;top:12px;width:44px;height:44px;border:5px solid {Y};background:rgba(0,0,0,.65)"></div>
+<div style="position:absolute;left:14px;right:12px;bottom:10px;font-weight:800;font-size:{28 if len(n) <= 26 else 24}px;line-height:1.08">{html.escape(n)}</div></div>""" for n, i in jogos)
+    niveis = "".join(f'<div style="flex:1;text-align:center;background:{c};color:{f};padding:9px 0"><div style="font-size:30px;font-weight:800;font-style:italic">{x}</div><div style="font-size:24px;font-weight:800;text-transform:uppercase">{n}</div></div>'
+                     for x, n, c, f in (("0 a 3", "Noob", "#2b2b2b", "#fff"), ("4 a 6", "Player", "#5c5200", "#fff"), ("7 e 8", "Veterano", "#b3a100", "#000"), ("9", "Lenda", Y, "#000")))
+    return post_unico(f"""<div style="position:absolute;left:60px;right:60px;top:138px;z-index:3"><span class=tag>Inventário</span>
+<h1 data-max=130 style="font-size:62px;margin-top:16px">{html.escape(tema)}: <em>quantos você já jogou?</em></h1></div>
+<div style="position:absolute;left:60px;right:60px;top:345px;height:705px;z-index:2;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:12px">{cel}</div>
+<div style="position:absolute;left:60px;right:60px;top:1066px;z-index:3;display:flex;gap:8px">{niveis}</div>""", "Comenta seu nível")
+
+def post_inventario(estado, tmp):
+    inicio, usados = estado.get("inventarios", 0), estado.get("inv_jogos", [])
+    for n in range(inicio, inicio + 6):       # tema sem 9 jogos com imagem: tenta o próximo
+        tema, filtro = INVENTARIO[n % len(INVENTARIO)]
+        lista = [j for j in classicos(40, **filtro) if len(j["name"]) <= 34]
+        random.Random(f"inv-{n}").shuffle(lista)
+        lista.sort(key=lambda j: str(j["id"]) in usados)
+        nove, series = [], set()
+        for j in lista:
+            serie = " ".join(limpo(j["name"]).split()[:2])
+            img = None if serie in series else robo.baixar(j["background_image"], tmp)
+            if img:
+                series.add(serie); nove.append((j, img))
+            if len(nove) == 9:
+                break
+        if len(nove) < 9:
+            continue
+        estado["inventarios"], estado["inv_jogos"] = n + 1, (usados + [str(j["id"]) for j, _ in nove])[-900:]
+        volta = n // len(INVENTARIO) + 1
+        nomes = "\n".join(f"▫️ {j['name']}" for j, _ in nove)
+        return (slides_inventario(tema, [(j["name"], i) for j, i in nove]), f"Inventário: {tema}. Quantos você já jogou?" + (f" #{volta}" if volta > 1 else ""),
+                nomes + "\n\n0 a 3: Noob\n4 a 6: Player\n7 e 8: Veterano\n9: Lenda\n\nComenta seu número e manda para aquele amigo que se acha. 👇", "📷 Imagens: RAWG", "#rotlov #games #gamer #videogame #retrogaming")
+    return None
+
+def slide_evolucao(ano, nome, img, texto, i, n):
+    nome = html.escape(nome)
+    quadro = (f'<div class=foto style="position:absolute;inset:0;background-image:url({img})"></div>' if img else
+              f'<div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#1c1c1c 0 26px,#262626 26px 52px);display:flex;align-items:center;justify-content:center;padding:40px 60px 90px;text-align:center"><h1 data-max=380 style="font-size:84px;color:#fff">{nome}</h1></div>')
+    pontos = "".join(f'<div style="width:{34 if k == i else 20}px;height:{34 if k == i else 20}px;transform:skewX(-8deg);background:{Y if k <= i else "#444"}"></div>'
+                     + ("" if k == n - 1 else f'<div style="flex:1;height:6px;background:{Y if k < i else "#444"}"></div>') for k in range(n))
+    return ("", f"""<div style="position:absolute;left:60px;right:60px;top:138px"><span class=tag>Evolução</span></div>
+<div style="position:absolute;left:60px;right:60px;top:215px;height:600px;z-index:2;border:6px solid {Y};overflow:hidden">{quadro}</div>
+<div style="position:absolute;left:60px;top:735px;z-index:3;background:{Y};color:#000;font-weight:800;font-style:italic;font-size:120px;line-height:1;padding:10px 34px;transform:skewX(-8deg)">{ano}</div>
+<div style="position:absolute;left:60px;right:60px;top:900px"><h1 data-max=112 style="font-size:58px">{nome}</h1><div style="font-size:38px;font-weight:700;margin-top:12px;color:#ddd">{texto}</div></div>
+<div style="position:absolute;left:60px;right:60px;top:1110px;display:flex;align-items:center">{pontos}</div>""")
+
+def post_evolucao(estado, tmp):
+    usados = estado.get("evolucao", {})
+    for ident, linha in ordem("evolucao.txt", usados)[:8]:     # série com pouca imagem: tenta a próxima
+        serie, _, resto = linha.partition(": ")
+        if re.match(r"^\D*: \d{4} ", resto):                    # nome da série com dois-pontos
+            a, _, resto = resto.partition(": "); serie += ": " + a
+        jogos = [(int(x.strip()[:4]), x.strip()[5:]) for x in resto.split(";")][:7]
+        imgs = [imagem_do_jogo(nome, ano, tmp) for ano, nome in jogos]
+        if sum(map(bool, imgs)) < max(3, round(len(jogos) * .6)):
+            print("Poucas imagens de", serie); continue
+        estado["evolucao"] = {**usados, ident: str(hoje())}
+        s = [("capa", robo.fundo_capa(next(i for i in reversed(imgs) if i)) + f"""<div style="position:absolute;left:60px;right:60px;bottom:215px;z-index:3"><span class=tag>Evolução</span>
+<h1 data-max=390 style="font-size:92px;margin-top:22px;text-shadow:0 3px 20px rgba(0,0,0,.85)">{html.escape(serie)}: <em>de {jogos[0][0]} a {jogos[-1][0]}</em></h1></div>""")]
+        for i, ((ano, nome), img) in enumerate(zip(jogos, imgs)):
+            d = ano - jogos[i - 1][0] if i else 0
+            texto = "Primeira parada" if not i else "No mesmo ano" if not d else "1 ano depois" if d == 1 else f"{d} anos depois"
+            s.append(slide_evolucao(ano, nome, img, texto, i, len(jogos)))
+        s.append(("", """<div class=meio><div><span class=tag>Conta aí</span><h1 style="font-size:96px;margin-top:34px">Em qual deles <em>você começou?</em></h1><div style="font-size:42px;font-weight:700;margin-top:44px">Comenta o ano. E se faltou algum importante, diz qual.</div></div></div>"""))
+        s.append(robo.FIM_GERAL)
+        tag = "#" + limpo(serie.split(",")[0]).replace(" ", "")
+        return (robo.embrulhar(s), f"Evolução: {serie}, de {jogos[0][0]} a {jogos[-1][0]}", "\n".join(f"{a}: {n}" for a, n in jogos) + "\n\nEm qual deles você começou? Comenta o ano. 👇", "📷 Imagens: RAWG",
+                f"#rotlov {tag} #games #retrogaming #nostalgia")
+    return None
+
+def slides_cutscene(frase, quem, jogo, ano, img):
+    return post_unico(f"""<style>.corner{{display:none}}</style><div class=foto style="position:absolute;left:0;top:0;width:1080px;height:900px;background-image:url({img})"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:230px;background:linear-gradient(to bottom,rgba(0,0,0,.7),rgba(0,0,0,0))"></div>
+<div style="position:absolute;left:0;right:0;top:560px;height:345px;background:linear-gradient(to bottom,rgba(0,0,0,0),#000)"></div>
+<div style="position:absolute;left:60px;top:138px;z-index:3"><span class=tag>Cutscene</span></div>
+<div style="position:absolute;left:60px;right:60px;top:740px;height:380px;z-index:4;background:#000;border:8px solid {Y};box-shadow:0 0 0 8px #000,0 0 0 12px {Y}">
+<div style="position:absolute;left:30px;top:-42px;background:{Y};color:#000;font-weight:800;font-style:italic;font-size:42px;padding:8px 26px;text-transform:uppercase">{html.escape(quem)}</div>
+<div data-max=236 style="position:absolute;left:44px;right:44px;top:58px;font-weight:800;font-size:{56 if len(frase) > 34 else 78}px;line-height:1.16">{html.escape(frase)}</div>
+<div style="position:absolute;left:44px;right:100px;bottom:22px;font-size:28px;font-weight:700;color:#bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{html.escape(jogo)}, {ano}</div>
+<div style="position:absolute;right:34px;bottom:24px;border-left:20px solid transparent;border-right:20px solid transparent;border-top:26px solid {Y}"></div></div>""", "Marca quem lembra")
+
+def post_cutscene(estado, tmp):
+    usados, ultimos = estado.get("cutscene", {}), estado.get("cut_jogos", [])
+    fila = [(i, l) for i, l in ordem("cutscene.txt", usados)]
+    fila = [x for x in fila if x[1].split("|")[2] not in ultimos][:12]
+    for ident, linha in fila:
+        frase, quem, alvo = linha.split("|")
+        jogo, _, ano = alvo.partition("@")
+        img = imagem_do_jogo(jogo, int(ano), tmp)
+        if not img:
+            print("Sem imagem de", jogo); continue
+        estado["cutscene"], estado["cut_jogos"] = {**usados, ident: str(hoje())}, (ultimos + [alvo])[-5:]
+        return (slides_cutscene(frase, quem, jogo, ano, img), f"“{frase}”", f"{quem}, em {jogo} ({ano}).\n\nLembra dessa cena? Marca quem jogou com você. 👇", "📷 Imagem: RAWG",
+                "#rotlov #" + limpo(jogo.split(":")[0]).replace(" ", "") + " #games #gamer #cutscene")
+    return None
+
 def post_fila(tipo, estado):
     usados = estado.get("fila", {})      # id -> data em que saiu
     todos = [p for p in robo.ler(robo.RAIZ / "fila.json", []) if p["tipo"] == tipo]
@@ -213,7 +347,7 @@ def gerar():
     if estado["posts"].get(ident, {}).get("status") == "publicado" and robo.MODO != "previa":
         print("O post extra de hoje já saiu."); return
     # Nova tentativa no mesmo dia: volta a fila ao ponto anterior, para sair o mesmo post.
-    CONTAS = ("nostalgia", "escolhas", "zerou", "fila")
+    CONTAS = ("nostalgia", "escolhas", "zerou", "fila", "inventarios", "inv_jogos", "evolucao", "cutscene", "cut_jogos")
     if estado["posts"].get(ident, {}).get("status") == "tentando":
         for k in CONTAS:
             estado.pop(k, None)
@@ -222,11 +356,13 @@ def gerar():
     tipo = os.environ.get("TIPO", "").strip()
     if tipo in ("", "automatico"):
         tipo = SEMANA[d.weekday()]
+    if tipo == "alterna":
+        tipo = ("evolucao", "cutscene")[d.toordinal() // 7 % 2]
     pasta = f"{d:%Y%m%d}-extra"
     destino, tmp = robo.RAIZ / "slides" / pasta, robo.RAIZ / ".tmp"
     for p in (destino, tmp):
         shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True)
-    post = {"escolha": lambda: post_escolha(estado, tmp), "zerou": lambda: post_zerou(estado, tmp), "curiosidade": lambda: post_fila("Curiosidade", estado),
+    post = {"inventario": lambda: post_inventario(estado, tmp), "evolucao": lambda: post_evolucao(estado, tmp), "cutscene": lambda: post_cutscene(estado, tmp), "escolha": lambda: post_escolha(estado, tmp), "zerou": lambda: post_zerou(estado, tmp), "curiosidade": lambda: post_fila("Curiosidade", estado),
             "easter-egg": lambda: post_fila("Easter egg", estado), "nostalgia": lambda: None}[tipo]() or post_nostalgia(estado, tmp)
     if not post:
         shutil.rmtree(tmp); shutil.rmtree(destino)
@@ -243,12 +379,33 @@ def gerar():
     estado["antes"] = antes
     robo.gravar(robo.ESTADO, estado)
 
+def publicar():
+    """Post de uma imagem só sai como foto; o resto segue pelo carrossel do robo.py."""
+    pend = robo.ler(robo.PENDENTE, None)
+    if not pend or pend["n"] != 1 or not robo.TOKEN or not (robo.RAIZ / "slides" / pend["pasta"]).is_dir():
+        return robo.publicar()
+    contas = robo.ig("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])
+    conta = next((c["id"] for c in contas if c.get("username", "").lower() == robo.CONTA_IG), None)
+    if not conta:
+        raise SystemExit(f"A chave não dá acesso ao @{robo.CONTA_IG}.")
+    recentes = robo.ig("GET", f"{conta}/media", fields="id,caption", limit=15).get("data", [])
+    feito = next((r["id"] for r in recentes if (r.get("caption") or "").split("\n")[0].strip() == pend["titulo"]), None)
+    if not feito:
+        foto = robo.ig("POST", f"{conta}/media", image_url=f"{os.environ['URL_SLIDES'].rstrip('/')}/{pend['pasta']}/1.jpg", caption=pend["legenda"])["id"]
+        robo.esperar(foto)
+        feito = robo.ig("POST", f"{conta}/media_publish", creation_id=foto)["id"]
+        print("Publicado em @" + robo.CONTA_IG)
+    estado = robo.ler(robo.ESTADO, {"posts": {}})
+    estado["posts"][pend["id"]].update(status="publicado", media_id=feito, quando=robo.agora().isoformat())
+    robo.gravar(robo.ESTADO, estado)
+    robo.PENDENTE.unlink()
+
 
 if __name__ == "__main__":
     acao = sys.argv[1] if len(sys.argv) > 1 else ""
     if acao == "gerar":
         gerar()
     elif acao == "publicar":
-        robo.publicar()
+        publicar()
     else:
         raise SystemExit(__doc__)
