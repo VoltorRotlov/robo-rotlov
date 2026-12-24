@@ -200,12 +200,25 @@ def limpo(t):
     t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", t.replace("'", "")).strip()
 
-def imagem_do_jogo(nome, ano, tmp):
-    """Imagem do jogo certo, conferindo o nome e o ano. Na dúvida, nenhuma."""
+def achar(nome, ano):
+    """O jogo certo na RAWG: nome igual (ou começando igual), ano próximo e não obscuro, para não pegar jogo de fã nem remake."""
     alvo = limpo(nome)
-    lista = [j for j in bons(api("games", search=nome, page_size=20).get("results", [])) if j.get("released") and abs(int(j["released"][:4]) - ano) <= 2]
+    lista = [j for j in bons(api("games", search=nome, page_size=40).get("results", []))
+             if j.get("released") and abs(int(j["released"][:4]) - ano) <= 2 and j.get("added", 0) >= 10]
     certos = [j for j in lista if limpo(re.sub(r"\(.*?\)", "", j["name"])) == alvo] or [j for j in lista if limpo(j["name"]).startswith(alvo + " ")]
-    return robo.baixar(max(certos, key=lambda j: j.get("added", 0))["background_image"], tmp) if certos else None
+    return max(certos, key=lambda j: j.get("added", 0)) if certos else None
+
+def clara(uri):
+    """Falso para imagem quase toda preta."""
+    from PIL import Image
+    from urllib.parse import unquote, urlparse
+    with Image.open(unquote(urlparse(uri).path)) as im:
+        h = im.convert("L").resize((64, 40)).histogram()
+    return sum(h[:24]) / 2560 < .5 and sum(i * n for i, n in enumerate(h)) / 2560 >= 30
+
+def imagem_do_jogo(nome, ano, tmp):
+    j = achar(nome, ano)
+    return robo.baixar(j["background_image"], tmp) if j else None
 
 def linhas(arquivo):
     p = robo.RAIZ / arquivo

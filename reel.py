@@ -19,57 +19,52 @@ UPLOAD = os.environ.get("IG_UPLOAD", "https://rupload.facebook.com/ig-api-upload
 PENDENTE = robo.RAIZ / "pendente-reel.json"
 CONTAS = ("reels", "loading")
 
-# Jogo de cada história, para achar a imagem. "@ano" evita pegar um remake. Sem jogo aqui, entra a cena da nave em pixel art.
+# Jogo de cada história, para achar a imagem. "@ano" evita remake e jogo de fã; "|" separa alternativas. Sem jogo aqui, entra a cena da nave em pixel art.
 JOGOS = {
- "creeper": "Minecraft", "gta-bug": "Grand Theft Auto@1997", "mario-segale": "Super Mario Bros.@1985", "mew": "Pokémon Red", "kirby": "Kirby's Dream Land",
+ "creeper": "Minecraft@2011", "gta-bug": "Grand Theft Auto@1997", "mario-segale": "Super Mario Bros.@1985", "mew": "Pokémon Red@1996|Pokémon Yellow@1998", "kirby": "Kirby's Dream Land@1992",
  "devil-may-cry": "Devil May Cry@2001", "popeye": "Donkey Kong@1981", "silent-hill": "Silent Hill@1999", "goldeneye": "GoldenEye 007@1997",
- "combos": "Street Fighter II", "halo-lauren": "Halo 3", "romero": "DOOM II", "gant-bridge": "Grand Theft Auto: San Andreas",
- "arkham": "Batman: Arkham Asylum", "cow-level": "Diablo II", "vice-city": "Grand Theft Auto: Vice City", "houlihan": "The Legend of Zelda: A Link to the Past",
- "reptile": "Mortal Kombat@1992", "notched-pickaxe": "The Elder Scrolls V: Skyrim", "dog-ending": "Silent Hill 2@2001", "far-cry-4": "Far Cry 4",
- "uncharted-crash": "Uncharted 4: A Thief's End", "laura-cruz": "Tomb Raider@1996", "final-fantasy": "Final Fantasy@1987",
+ "combos": "Street Fighter II@1991", "halo-lauren": "Halo 3@2007", "romero": "DOOM II@1994", "gant-bridge": "Grand Theft Auto: San Andreas@2004",
+ "arkham": "Batman: Arkham Asylum@2009", "cow-level": "Diablo II@2000", "vice-city": "Grand Theft Auto: Vice City@2002", "houlihan": "The Legend of Zelda: A Link to the Past@1991",
+ "reptile": "Mortal Kombat@1992", "notched-pickaxe": "The Elder Scrolls V: Skyrim@2011", "dog-ending": "Silent Hill 2@2001", "far-cry-4": "Far Cry 4@2014",
+ "uncharted-crash": "Uncharted 4: A Thief's End@2016", "laura-cruz": "Tomb Raider@1996", "final-fantasy": "Final Fantasy@1987",
  "sweet-home": "Resident Evil@1996", "ac-persia": "Assassin's Creed@2007", "mk-van-damme": "Mortal Kombat@1992", "nba-jam": "NBA Jam@1993",
  "gene-sonic": "Sonic the Hedgehog@1991", "metroid-samus": "Metroid@1986", "bigode-mario": "Super Mario Bros.@1985", "bloco-moedas": "Super Mario Bros.@1985",
- "chain-chomp": "Super Mario Bros. 3", "yoshi": "Super Mario World", "tenis-sonic": "Sonic the Hedgehog@1991", "willie-wombat": "Crash Bandicoot@1996",
- "ff7-n64": "Final Fantasy VII@1997", "zelda-nome": "The Legend of Zelda@1986", "halo-nomes": "Halo: Combat Evolved", "doom-nome": "DOOM@1993",
- "klobb": "GoldenEye 007@1997", "goldeneye-trilhos": "GoldenEye 007@1997", "rocket-jump": "Quake@1996", "tf2-spy": "Team Fortress 2", "fat-man": "Fallout 3",
- "reznor": "Super Mario World", "jenova-chen": "Journey", "startropics": "StarTropics", "gt2-cheiro": "Gran Turismo 2", "obama": "Burnout Paradise",
- "king-kong": "Donkey Kong@1981", "little-mac": "Punch-Out!!", "psycho-mantis": "Metal Gear Solid@1998",
- "the-end": "Metal Gear Solid 3: Snake Eater", "guy-savage": "Metal Gear Solid 3: Snake Eater", "coracao-gta4": "Grand Theft Auto IV", "dead-space": "Dead Space@2008",
- "hadouken": "Mega Man X@1993", "ciri-cyberpunk": "The Witcher 3: Wild Hunt", "day-tentacle": "Day of the Tentacle", "bl2-minecraft": "Borderlands 2",
- "fnv-geladeira": "Fallout: New Vegas", "hl2-gritos": "Half-Life 2", "wolf3d": "Wolfenstein: The New Order", "re2-rebecca": "Resident Evil 2@1998", "gtav-thelma": "Grand Theft Auto V",
- "uncharted3-jornal": "Uncharted 3: Drake's Deception", "sotn-cd": "Castlevania: Symphony of the Night", "nuketown": "Call of Duty: Black Ops II",
- "witcher2-altair": "The Witcher 2: Assassins of Kings", "ac3-peru": "Assassin's Creed III", "hitman3-ovni": "Hitman 3", "timesplitters": "Homefront: The Revolution",
- "whimsyshire": "Diablo III", "saints-coelho": "Saints Row 2", "sonic-cd": "Sonic CD", "dkc2-lixo": "Donkey Kong Country 2",
- "brawl-codec": "Super Smash Bros. Brawl", "cake-is-a-lie": "Portal@2007", "sala-gaben": "Half-Life@1998", "pinatas": "The Last of Us", "noob-saibot": "Mortal Kombat II",
- "sonic-3d-soco": "Sonic 3D Blast", "lua-san-andreas": "Grand Theft Auto: San Andreas", "jar-jar": "Star Wars: The Force Unleashed", "halo4-conan": "Halo 4",
- "jill-sandwich": "Dead Rising@2006", "metal-gear": "Metal Gear@1987", "ghosts-goblins": "Ghosts 'n Goblins", "dragon-quest": "Dragon Quest",
+ "chain-chomp": "Super Mario Bros. 3@1988", "yoshi": "Super Mario World@1990", "tenis-sonic": "Sonic the Hedgehog@1991", "willie-wombat": "Crash Bandicoot@1996",
+ "ff7-n64": "Final Fantasy VII@1997", "zelda-nome": "The Legend of Zelda@1986", "halo-nomes": "Halo: Combat Evolved@2001", "doom-nome": "DOOM@1993",
+ "klobb": "GoldenEye 007@1997", "goldeneye-trilhos": "GoldenEye 007@1997", "rocket-jump": "Quake@1996", "tf2-spy": "Team Fortress 2@2007", "fat-man": "Fallout 3@2008",
+ "reznor": "Super Mario World@1990", "jenova-chen": "Journey@2012", "startropics": "StarTropics@1990", "gt2-cheiro": "Gran Turismo 2@1999", "obama": "Burnout Paradise@2008",
+ "king-kong": "Donkey Kong@1981", "little-mac": "Punch-Out!!@1987", "psycho-mantis": "Metal Gear Solid@1998",
+ "the-end": "Metal Gear Solid 3: Snake Eater@2004", "guy-savage": "Metal Gear Solid 3: Snake Eater@2004", "coracao-gta4": "Grand Theft Auto IV@2008", "dead-space": "Dead Space@2008",
+ "hadouken": "Mega Man X@1993", "ciri-cyberpunk": "The Witcher 3: Wild Hunt@2015", "day-tentacle": "Day of the Tentacle@1993", "bl2-minecraft": "Borderlands 2@2012",
+ "fnv-geladeira": "Fallout: New Vegas@2010", "hl2-gritos": "Half-Life 2@2004", "wolf3d": "Wolfenstein: The New Order@2014", "re2-rebecca": "Resident Evil 2@1998", "gtav-thelma": "Grand Theft Auto V@2013",
+ "uncharted3-jornal": "Uncharted 3: Drake's Deception@2011", "sotn-cd": "Castlevania: Symphony of the Night@1997", "nuketown": "Call of Duty: Black Ops II@2012",
+ "witcher2-altair": "The Witcher 2: Assassins of Kings@2011", "ac3-peru": "Assassin's Creed III@2012", "hitman3-ovni": "Hitman 3@2021", "timesplitters": "Homefront: The Revolution@2016",
+ "whimsyshire": "Diablo III@2012", "saints-coelho": "Saints Row 2@2008", "sonic-cd": "Sonic CD@1993", "dkc2-lixo": "Donkey Kong Country 2@1995",
+ "brawl-codec": "Super Smash Bros. Brawl@2008", "cake-is-a-lie": "Portal@2007", "sala-gaben": "Half-Life@1998", "pinatas": "The Last of Us@2013", "noob-saibot": "Mortal Kombat II@1993",
+ "sonic-3d-soco": "Sonic 3D Blast@1996", "lua-san-andreas": "Grand Theft Auto: San Andreas@2004", "jar-jar": "Star Wars: The Force Unleashed@2008", "halo4-conan": "Halo 4@2012",
+ "jill-sandwich": "Dead Rising@2006", "metal-gear": "Metal Gear@1987", "ghosts-goblins": "Ghosts 'n Goblins@1985", "dragon-quest": "Dragon Quest@1986",
 }
 
 
 # ---------- escolha do dia ----------
-def limpo(t):
-    import unicodedata
-    t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", " ", t.replace("'", "")).strip()
+limpo = extra.limpo
 
-def imagens_do_jogo(alvo, tmp):
+def imagens_do_jogo(alvos, tmp):
     """Até 4 imagens do jogo certo. Na dúvida devolve vazio: melhor a pixel art do que a imagem de outro jogo."""
-    if not alvo:
-        return []
-    nome, _, ano = alvo.partition("@")
-    try:
-        lista = extra.bons(extra.api("games", search=nome, page_size=20).get("results", []))
-    except (SystemExit, requests.RequestException, ValueError) as ex:
-        print("Imagem não encontrada:", type(ex).__name__); return []
-    alvo = limpo(nome)
-    if ano:
-        lista = [j for j in lista if j.get("released") and abs(int(j["released"][:4]) - int(ano)) <= 2]
-    certos = [j for j in lista if limpo(re.sub(r"\(.*?\)", "", j["name"])) == alvo] or [j for j in lista if limpo(j["name"]).startswith(alvo + " ")]
-    if not certos:
-        return []
-    j = max(certos, key=lambda j: j.get("added", 0))
-    urls = list(dict.fromkeys([j["background_image"]] + [s["image"] for s in j.get("short_screenshots") or [] if s.get("image")]))
-    return [u for u in (robo.baixar(x, tmp) for x in urls[:4]) if u]
+    for alvo in filter(None, alvos.split("|")):
+        nome, _, ano = alvo.partition("@")
+        try:
+            j = extra.achar(nome, int(ano))
+        except (SystemExit, requests.RequestException, ValueError) as ex:
+            print("Imagem não encontrada:", type(ex).__name__); return []
+        if not j:
+            print("Sem jogo certo para", alvo); continue
+        print("Jogo escolhido:", j["name"], j["released"])
+        urls = list(dict.fromkeys([j["background_image"]] + [s["image"] for s in j.get("short_screenshots") or [] if s.get("image")]))
+        imgs = [u for u in (robo.baixar(x, tmp) for x in urls[:7]) if u and extra.clara(u)][:4]
+        if imgs:
+            return imgs
+    return []
 
 def historia_do_dia(estado):
     hoje = extra.hoje()
@@ -149,7 +144,7 @@ def reel_loading(estado, tmp):
         sorteio.shuffle(lista)
         for j in lista[:15]:
             img = robo.baixar(j["background_image"], tmp, 800)
-            if not img:
+            if not img or not extra.clara(img):
                 continue
             estado["loading"] = (feitos + [[str(j["id"]), j["name"]]])[-800:]     # 5 anos sem repetir
             n = estado["loadings"] = estado.get("loadings", 0) + 1
