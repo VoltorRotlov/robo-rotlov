@@ -76,6 +76,9 @@ def historia_do_dia(estado):
         perto |= {p["id"] for p in falta[:DIST // 7 + 1]}
     ordem = [p for par in zip(*tipos) for p in par] + [p for l in tipos for p in l[min(map(len, tipos)):]]
     livres = [p for p in ordem if p["id"] not in perto]
+    jogo = lambda p: p.get("jogo", JOGOS.get(p["id"], "")).split("@")[0]
+    ultimos = {jogo(p) for p in fila if p["id"] in sorted(reels, key=reels.get)[-4:]} - {""}
+    livres = [p for p in livres if jogo(p) not in ultimos] or livres      # não repete o jogo dos 4 últimos vídeos
     novas = [p for p in livres if p["id"] not in reels]
     return novas[0] if novas else min(livres, key=lambda p: reels[p["id"]])
 
@@ -118,7 +121,7 @@ def spans(t):
 def reel_segredo(estado, tmp):
     p = historia_do_dia(estado)
     estado["reels"] = {**estado.get("reels", {}), p["id"]: str(extra.hoje())}
-    imgs, t, blocos, marcas = imagens_do_jogo(JOGOS.get(p["id"], ""), tmp), 0.0, "", []
+    imgs, t, blocos, marcas = imagens_do_jogo(p.get("jogo", JOGOS.get(p["id"], "")), tmp), 0.0, "", []
     telas = cenas(p)
     for i, tela in enumerate(telas):
         dura = max(3.0 if i == 0 else 2.6, .9 + len(tela) * .31)
