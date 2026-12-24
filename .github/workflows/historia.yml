@@ -1,0 +1,49 @@
+name: Roteiro do A História
+on:
+  workflow_dispatch:
+    inputs:
+      jogo:
+        description: "Nome do jogo (ex.: Need for Speed: The Run)"
+        required: true
+        type: string
+      links:
+        description: "Opcional: links da Wikipédia ou da wiki do jogo, separados por espaço"
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: robo-historia
+  cancel-in-progress: false
+jobs:
+  historia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Pesquisar e escrever o roteiro
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          JOGO: ${{ inputs.jogo }}
+          LINKS: ${{ inputs.links }}
+        run: python historia.py gerar
+      - name: Guardar uma cópia para baixar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roteiro-historia
+          path: historia/*.txt
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Enviar para o Discord
+        env:
+          DISCORD_HISTORIA: ${{ secrets.DISCORD_HISTORIA }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python historia.py enviar
