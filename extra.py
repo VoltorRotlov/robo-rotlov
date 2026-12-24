@@ -232,15 +232,24 @@ def ordem(arquivo, usados):
 def post_unico(corpo, rodape):
     return [robo.embrulhar([("", corpo)])[0].replace("Deslize &rarr;", rodape)]
 
-INVENTARIO = [(f"Jogos de {a}", {"dates": f"{a}-01-02,{a}-12-31"}) for a in (2004, 2013, 1998, 2009, 2017, 2001, 2011, 2007, 2015, 1999, 2005, 2018, 2002, 2010, 2020, 2006, 2016, 2000, 2012, 2008, 2019, 2003, 2014, 2021, 1997, 2022)]
-INVENTARIO_B = [("Jogos de PS2", {"platforms": 15}), ("Jogos de terror", {"tags": "survival-horror"}), ("Jogos de corrida", {"genres": "racing"}), ("Jogos de PS1", {"platforms": 27}),
-                ("Jogos de luta", {"genres": "fighting"}), ("Jogos de Super Nintendo", {"platforms": 79}), ("Mundo aberto", {"tags": "open-world"}), ("Jogos de Xbox 360", {"platforms": 14}),
-                ("RPGs", {"genres": "role-playing-games-rpg"}), ("Jogos de Nintendo 64", {"platforms": 83}), ("Jogos de tiro", {"genres": "shooter"}), ("Jogos de PS3", {"platforms": 16}),
-                ("Jogos indie", {"genres": "indie"}), ("Jogos de Mega Drive", {"platforms": 167}), ("Jogos de zumbi", {"tags": "zombies"}), ("Jogos de GameCube", {"platforms": 105}),
-                ("Jogos de estratégia", {"genres": "strategy"}), ("Jogos de Wii", {"platforms": 11}), ("Jogos de plataforma", {"genres": "platformer"}), ("Jogos de PSP", {"platforms": 17}),
-                ("Jogos de esporte", {"genres": "sports"}), ("Jogos de PS4", {"platforms": 18}), ("Jogos de furtividade", {"tags": "stealth"}), ("Jogos de Nintendo Switch", {"platforms": 7}),
-                ("Clássicos do PC", {"platforms": 4, "dates": "1990-01-01,2009-12-31"}), ("Jogos de Game Boy Advance", {"platforms": 24})]
-INVENTARIO = [t for par in zip(INVENTARIO, INVENTARIO_B) for t in par]      # 52 temas: um ano sem repetir tema
+INVENTARIO = [("Mundo aberto", {"tags": "open-world"}), ("Jogos de 2021", {"dates": "2021-01-02,2021-12-31"}), ("Jogos de terror", {"tags": "survival-horror"}),
+              ("Jogos de 2003", {"dates": "2003-01-02,2003-12-31"}), ("Jogos de esporte", {"genres": "sports"}), ("Jogos de 1998", {"dates": "1998-01-02,1998-12-31"}),
+              ("Jogos de PS2", {"platforms": 15}), ("Jogos de 2018", {"dates": "2018-01-02,2018-12-31"}), ("Jogos de luta", {"genres": "fighting"}),
+              ("Jogos de 2007", {"dates": "2007-01-02,2007-12-31"}), ("Jogos de PS1", {"platforms": 27}), ("Jogos de 2002", {"dates": "2002-01-02,2002-12-31"}),
+              ("Jogos de PSP", {"platforms": 17}), ("Jogos de 2013", {"dates": "2013-01-02,2013-12-31"}), ("Jogos de plataforma", {"genres": "platformer"}),
+              ("Jogos de 2008", {"dates": "2008-01-02,2008-12-31"}), ("Jogos de GameCube", {"platforms": 105}), ("Jogos de 2006", {"dates": "2006-01-02,2006-12-31"}),
+              ("Jogos de furtividade", {"tags": "stealth"}), ("Jogos de 2012", {"dates": "2012-01-02,2012-12-31"}), ("Jogos de Xbox 360", {"platforms": 14}),
+              ("Jogos de 2019", {"dates": "2019-01-02,2019-12-31"}), ("Jogos de tiro", {"genres": "shooter"}), ("Jogos de 2000", {"dates": "2000-01-02,2000-12-31"}),
+              ("Jogos de Nintendo Switch", {"platforms": 7}), ("Jogos de 2004", {"dates": "2004-01-02,2004-12-31"}), ("Jogos de Game Boy Advance", {"platforms": 24}),
+              ("Jogos de 1999", {"dates": "1999-01-02,1999-12-31"}), ("Jogos de Super Nintendo", {"platforms": 79}), ("Jogos de 2001", {"dates": "2001-01-02,2001-12-31"}),
+              ("Jogos de Mega Drive", {"platforms": 167}), ("Jogos de 2011", {"dates": "2011-01-02,2011-12-31"}), ("RPGs", {"genres": "role-playing-games-rpg"}),
+              ("Jogos de 2014", {"dates": "2014-01-02,2014-12-31"}), ("Jogos de PS4", {"platforms": 18}), ("Jogos de 2022", {"dates": "2022-01-02,2022-12-31"}),
+              ("Jogos de corrida", {"genres": "racing"}), ("Jogos de 2009", {"dates": "2009-01-02,2009-12-31"}), ("Jogos de PS3", {"platforms": 16}),
+              ("Jogos de 1997", {"dates": "1997-01-02,1997-12-31"}), ("Jogos de zumbi", {"tags": "zombies"}), ("Jogos de 2016", {"dates": "2016-01-02,2016-12-31"}),
+              ("Jogos de Wii", {"platforms": 11}), ("Jogos de 2017", {"dates": "2017-01-02,2017-12-31"}), ("Clássicos do PC", {"platforms": 4, "dates": "1990-01-01,2009-12-31"}),
+              ("Jogos de 2005", {"dates": "2005-01-02,2005-12-31"}), ("Jogos de Nintendo 64", {"platforms": 83}), ("Jogos de 2010", {"dates": "2010-01-02,2010-12-31"}),
+              ("Jogos indie", {"genres": "indie"}), ("Jogos de 2020", {"dates": "2020-01-02,2020-12-31"}), ("Jogos de estratégia", {"genres": "strategy"}),
+              ("Jogos de 2015", {"dates": "2015-01-02,2015-12-31"})]      # 52 temas: um ano sem repetir tema
 
 def slides_inventario(tema, jogos):
     cel = "".join(f"""<div class=foto style="position:relative;border:5px solid {Y};background-image:url({i})"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 45%,rgba(0,0,0,.95))"></div>
@@ -254,12 +263,13 @@ def slides_inventario(tema, jogos):
 <div style="position:absolute;left:60px;right:60px;top:1066px;z-index:3;display:flex;gap:8px">{niveis}</div>""", "Comenta seu nível")
 
 def post_inventario(estado, tmp):
-    inicio, usados = estado.get("inventarios", 0), estado.get("inv_jogos", [])
+    inicio, recentes, temas = estado.get("inventarios", 0), estado.get("inv_jogos", []), estado.get("inv_temas", {})
     for n in range(inicio, inicio + 6):       # tema sem 9 jogos com imagem: tenta o próximo
         tema, filtro = INVENTARIO[n % len(INVENTARIO)]
         lista = [j for j in classicos(40, **filtro) if len(j["name"]) <= 34]
-        random.Random(f"inv-{n}").shuffle(lista)
-        lista.sort(key=lambda j: str(j["id"]) in usados)
+        # Os mais famosos primeiro. Vão para o fim os que já saíram neste tema e os das últimas 3 cartelas.
+        ja = temas.get(tema, [])
+        lista.sort(key=lambda j: (str(j["id"]) in ja, str(j["id"]) in recentes, -(j.get("added") or 0)))
         nove, series = [], set()
         for j in lista:
             serie = " ".join(limpo(j["name"]).split()[:2])
@@ -270,7 +280,9 @@ def post_inventario(estado, tmp):
                 break
         if len(nove) < 9:
             continue
-        estado["inventarios"], estado["inv_jogos"] = n + 1, (usados + [str(j["id"]) for j, _ in nove])[-900:]
+        ids = [str(j["id"]) for j, _ in nove]
+        estado["inventarios"], estado["inv_jogos"], estado["inv_temas"] = n + 1, (recentes + ids)[-27:], {**temas, tema: (ja + ids)[-45:]}
+        random.Random(f"inv-{n}").shuffle(nove)
         volta = n // len(INVENTARIO) + 1
         nomes = "\n".join(f"▫️ {j['name']}" for j, _ in nove)
         return (slides_inventario(tema, [(j["name"], i) for j, i in nove]), f"Inventário: {tema}. Quantos você já jogou?" + (f" #{volta}" if volta > 1 else ""),
@@ -360,7 +372,7 @@ def gerar():
     if estado["posts"].get(ident, {}).get("status") == "publicado" and robo.MODO != "previa":
         print("O post extra de hoje já saiu."); return
     # Nova tentativa no mesmo dia: volta a fila ao ponto anterior, para sair o mesmo post.
-    CONTAS = ("nostalgia", "escolhas", "zerou", "fila", "inventarios", "inv_jogos", "evolucao", "cutscene", "cut_jogos")
+    CONTAS = ("nostalgia", "escolhas", "zerou", "fila", "inventarios", "inv_jogos", "inv_temas", "evolucao", "cutscene", "cut_jogos")
     if estado["posts"].get(ident, {}).get("status") == "tentando":
         for k in CONTAS:
             estado.pop(k, None)
