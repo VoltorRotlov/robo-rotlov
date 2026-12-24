@@ -1,0 +1,58 @@
+name: Pauta do Game News
+on:
+  schedule:
+    # Terça e sexta, 6h43 em Brasília e novas tentativas até 8h43. Só sai uma por dia.
+    - cron: "43 9 * * 2,5"
+    - cron: "13,43 10 * * 2,5"
+    - cron: "43 11 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "previa = só monta o arquivo | enviar = manda para o Discord"
+        type: choice
+        default: previa
+        options: [previa, enviar]
+permissions:
+  contents: write
+concurrency:
+  group: robo-rotlov
+  cancel-in-progress: false
+env:
+  MODO: ${{ inputs.modo || 'enviar' }}
+  AGENDADO: ${{ github.event_name == 'schedule' && 'sim' || 'nao' }}
+jobs:
+  pauta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Escolher as matérias e escrever o roteiro
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: python pauta.py gerar
+      - name: Guardar a prévia para baixar
+        if: env.MODO == 'previa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa-pauta
+          path: pauta/*.txt
+          retention-days: 3
+      - name: Enviar para o Discord
+        if: env.MODO != 'previa'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python pauta.py enviar
+      - name: Registrar
+        if: env.MODO != 'previa'
+        run: |
+          git config user.name "robo-rotlov"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estado.json
+          git diff --cached --quiet || { git commit -qm "Pauta enviada"; git pull -q --rebase --autostash; git push -q; }
