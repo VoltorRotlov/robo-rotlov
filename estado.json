@@ -568,6 +568,12 @@
    "titulo": "YEKINDAR fica em 19º no Top 20 de jogadores de CS2 de 2026 da HLTV",
    "quando": "2026-12-24T20:42:38.722541+00:00",
    "media_id": "18426018754080764"
+  },
+  "extra-2026-12-24": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "O código mais famoso dos games nasceu porque o jogo era difícil demais",
+   "quando": "2026-12-24T21:15:53.395976+00:00"
   }
  },
  "escolhas": 1,
@@ -575,6 +581,9 @@
   "21371"
  ],
  "antes": {
+  "nostalgia": [
+   "21371"
+  ],
   "escolhas": 1
  },
  "loading": [
@@ -584,5 +593,8 @@
   ]
  ],
  "loadings": 1,
- "antes_reel": {}
+ "antes_reel": {},
+ "fila": {
+  "konami-code": "2026-12-24"
+ }
 }
