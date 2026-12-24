@@ -1,0 +1,70 @@
+name: Reels do meio-dia
+on:
+  schedule:
+    # 11h47 em Brasília e novas tentativas até 14h17, porque o GitHub atrasa ou pula. Só sai um por dia.
+    - cron: "47 14 * * *"
+    - cron: "17,47 15 * * *"
+    - cron: "17,47 16 * * *"
+    - cron: "17 17 * * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "previa = só monta o vídeo | normal = publica o Reels do dia"
+        type: choice
+        default: previa
+        options: [previa, normal]
+      tipo:
+        description: "automatico segue o calendário da semana"
+        type: choice
+        default: automatico
+        options: [automatico, fase-secreta, loading]
+permissions:
+  contents: write
+concurrency:
+  group: robo-rotlov
+  cancel-in-progress: false
+env:
+  MODO: ${{ inputs.modo || 'normal' }}
+  TIPO: ${{ inputs.tipo || 'automatico' }}
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Montar o vídeo
+        run: |
+          pip install -q -r requirements.txt
+          playwright install --with-deps chromium
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          python reel.py gerar
+      - name: Guardar a prévia para baixar
+        if: env.MODO == 'previa'
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa-reel
+          path: slides/*-reel/
+          retention-days: 7
+      - name: Salvar no repositório
+        if: env.MODO != 'previa'
+        run: |
+          git config user.name "robo-rotlov"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!slides'
+          git diff --cached --quiet || { git commit -qm "Preparando Reels"; git pull -q --rebase --autostash; git push -q; }
+      - name: Publicar no Instagram
+        if: env.MODO != 'previa'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python reel.py publicar
+      - name: Registrar o resultado
+        if: env.MODO != 'previa'
+        run: |
+          git add -A -- . ':!slides'
+          git diff --cached --quiet || { git commit -qm "Reels publicado"; git pull -q --rebase --autostash; git push -q; }

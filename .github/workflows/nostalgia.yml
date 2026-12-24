@@ -17,7 +17,7 @@ on:
         description: "automatico segue o calendário da semana"
         type: choice
         default: automatico
-        options: [automatico, nostalgia, escolha, zerou, curiosidade, easter-egg]
+        options: [automatico, nostalgia, escolha, inventario, evolucao, cutscene, zerou, curiosidade, easter-egg]
 permissions:
   contents: write
 concurrency:
