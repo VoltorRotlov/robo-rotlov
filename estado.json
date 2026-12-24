@@ -491,6 +491,12 @@
    "titulo": "The Duskbloods ganha data de lançamento em 18 de março de 2027 para Switch 2",
    "quando": "2026-12-24T15:23:23.674211+00:00",
    "media_id": "18139758055578207"
+  },
+  "reel-2026-12-24": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Loading... #1: que jogo é esse?",
+   "quando": "2026-12-24T15:31:02.688489+00:00"
   }
  },
  "escolhas": 1,
@@ -499,5 +505,13 @@
  ],
  "antes": {
   "escolhas": 1
- }
+ },
+ "loading": [
+  [
+   "5703",
+   "Uncharted 3: Drake's Deception"
+  ]
+ ],
+ "loadings": 1,
+ "antes_reel": {}
 }
