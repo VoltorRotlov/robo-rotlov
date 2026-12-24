@@ -493,10 +493,11 @@
    "media_id": "18139758055578207"
   },
   "reel-2026-12-24": {
-   "status": "tentando",
+   "status": "publicado",
    "tentativas": 1,
    "titulo": "Loading... #1: que jogo é esse?",
-   "quando": "2026-12-24T15:31:02.688489+00:00"
+   "quando": "2026-12-24T15:31:38.970392+00:00",
+   "media_id": "18031562054940531"
   }
  },
  "escolhas": 1,
