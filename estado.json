@@ -610,6 +610,12 @@
    "titulo": "Consoles movimentam R$ 658 milhões no e-commerce brasileiro antes do Natal",
    "quando": "2026-12-25T13:41:45.170828+00:00",
    "media_id": "18119016503331577"
+  },
+  "reel-2026-12-25": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Fase Secreta: A fase secreta das vacas começou como uma mentira dos fãs",
+   "quando": "2026-12-25T15:27:54.374440+00:00"
   }
  },
  "escolhas": 1,
@@ -629,7 +635,15 @@
   ]
  ],
  "loadings": 1,
- "antes_reel": {},
+ "antes_reel": {
+  "loading": [
+   [
+    "5703",
+    "Uncharted 3: Drake's Deception"
+   ]
+  ],
+  "loadings": 1
+ },
  "fila": {
   "konami-code": "2026-12-24"
  },
@@ -641,5 +655,8 @@
    "tag:blogger.com,1999:blog-8815005041497886189.post-1073658385362262428",
    "tag:blogger.com,1999:blog-8815005041497886189.post-3672624782820828885"
   ]
+ },
+ "reels": {
+  "cow-level": "2026-12-25"
  }
 }
