@@ -631,6 +631,12 @@
    "titulo": "Devil Summoner completa 31 anos com tradução comunitária em inglês ainda não oficial",
    "quando": "2026-12-25T16:45:34.895532+00:00",
    "media_id": "18115719151904389"
+  },
+  "extra-2026-12-25": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Evolução: Burnout, de 2001 a 2008",
+   "quando": "2026-12-25T21:15:27.977918+00:00"
   }
  },
  "escolhas": 1,
@@ -641,7 +647,10 @@
   "nostalgia": [
    "21371"
   ],
-  "escolhas": 1
+  "escolhas": 1,
+  "fila": {
+   "konami-code": "2026-12-24"
+  }
  },
  "loading": [
   [
@@ -673,5 +682,8 @@
  },
  "reels": {
   "cow-level": "2026-12-25"
+ },
+ "evolucao": {
+  "00b05d94dc": "2026-12-25"
  }
 }
