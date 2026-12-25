@@ -612,10 +612,11 @@
    "media_id": "18119016503331577"
   },
   "reel-2026-12-25": {
-   "status": "tentando",
+   "status": "publicado",
    "tentativas": 1,
    "titulo": "Fase Secreta: A fase secreta das vacas começou como uma mentira dos fãs",
-   "quando": "2026-12-25T15:27:54.374440+00:00"
+   "quando": "2026-12-25T15:28:29.210040+00:00",
+   "media_id": "18101657534147407"
   }
  },
  "escolhas": 1,
