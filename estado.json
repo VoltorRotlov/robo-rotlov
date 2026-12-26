@@ -738,10 +738,11 @@
    "media_id": "17907284640610389"
   },
   "reel-2026-12-26": {
-   "status": "tentando",
+   "status": "publicado",
    "tentativas": 1,
    "titulo": "Fase Secreta: O Kirby era só um desenho provisório",
-   "quando": "2026-12-26T15:16:29.442519+00:00"
+   "quando": "2026-12-26T15:17:04.553480+00:00",
+   "media_id": "18383103073211628"
   }
  },
  "escolhas": 1,
