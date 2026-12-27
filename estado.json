@@ -911,6 +911,12 @@
    "titulo": "syph0 sobe ao elenco principal da Spirit para 2027 no lugar de zont1x",
    "quando": "2026-12-27T14:55:49.548586+00:00",
    "media_id": "17925767589239972"
+  },
+  "reel-2026-12-27": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Loading... #2: que jogo é esse?",
+   "quando": "2026-12-27T15:15:59.434935+00:00"
   }
  },
  "escolhas": 1,
@@ -933,12 +939,17 @@
   [
    "5703",
    "Uncharted 3: Drake's Deception"
+  ],
+  [
+   "5525",
+   "Brutal Legend"
   ]
  ],
- "loadings": 1,
+ "loadings": 2,
  "antes_reel": {
   "reels": {
-   "cow-level": "2026-12-25"
+   "cow-level": "2026-12-25",
+   "kirby": "2026-12-26"
   },
   "loading": [
    [
