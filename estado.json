@@ -913,10 +913,11 @@
    "media_id": "17925767589239972"
   },
   "reel-2026-12-27": {
-   "status": "tentando",
+   "status": "publicado",
    "tentativas": 1,
    "titulo": "Loading... #2: que jogo é esse?",
-   "quando": "2026-12-27T15:15:59.434935+00:00"
+   "quando": "2026-12-27T15:16:29.178174+00:00",
+   "media_id": "18427181353082974"
   }
  },
  "escolhas": 1,
