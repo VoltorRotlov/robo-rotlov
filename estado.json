@@ -960,6 +960,12 @@
    "titulo": "Asus ROG Xbox Ally X20 não é o handheld mais potente, mas pode ser o mais agradável de usar",
    "quando": "2026-12-27T20:34:10.993571+00:00",
    "media_id": "18106133537655942"
+  },
+  "extra-2026-12-27": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Halo 3 esconde um parabéns que só aparece no Natal",
+   "quando": "2026-12-27T21:12:21.905657+00:00"
   }
  },
  "escolhas": 1,
@@ -971,6 +977,9 @@
    "21371"
   ],
   "escolhas": 1,
+  "zerou": [
+   "3070"
+  ],
   "fila": {
    "konami-code": "2026-12-24"
   },
@@ -1003,7 +1012,8 @@
   "loadings": 1
  },
  "fila": {
-  "konami-code": "2026-12-24"
+  "konami-code": "2026-12-24",
+  "halo-lauren": "2026-12-27"
  },
  "pautas": {
   "2026-12-25": [
