@@ -1058,6 +1058,12 @@
    "titulo": "Metroid Prime 4: Beyond ganha port não oficial para PC com suporte a FSR 4",
    "quando": "2026-12-28T15:29:26.416184+00:00",
    "media_id": "17907164262612527"
+  },
+  "reel-2026-12-28": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Fase Secreta: GTA Vice City tem um ovo de Páscoa de verdade",
+   "quando": "2026-12-28T15:31:41.007021+00:00"
   }
  },
  "escolhas": 1,
@@ -1099,9 +1105,13 @@
    [
     "5703",
     "Uncharted 3: Drake's Deception"
+   ],
+   [
+    "5525",
+    "Brutal Legend"
    ]
   ],
-  "loadings": 1
+  "loadings": 2
  },
  "fila": {
   "konami-code": "2026-12-24",
@@ -1118,7 +1128,8 @@
  },
  "reels": {
   "cow-level": "2026-12-25",
-  "kirby": "2026-12-26"
+  "kirby": "2026-12-26",
+  "vice-city": "2026-12-28"
  },
  "evolucao": {
   "00b05d94dc": "2026-12-25"
