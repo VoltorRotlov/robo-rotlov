@@ -1142,11 +1142,18 @@
    "titulo": "Chris Avellone diz que lançar KOTOR 2 inacabado não foi uma vitória",
    "quando": "2026-12-28T21:04:02.060815+00:00",
    "media_id": "17960525985344008"
+  },
+  "extra-2026-12-28": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "SCP: Secret Laboratory faz 9 anos hoje!",
+   "quando": "2026-12-28T21:16:48.140142+00:00"
   }
  },
  "escolhas": 1,
  "nostalgia": [
-  "21371"
+  "21371",
+  "50678"
  ],
  "antes": {
   "nostalgia": [
@@ -1157,7 +1164,8 @@
    "3070"
   ],
   "fila": {
-   "konami-code": "2026-12-24"
+   "konami-code": "2026-12-24",
+   "halo-lauren": "2026-12-27"
   },
   "evolucao": {
    "00b05d94dc": "2026-12-25"
