@@ -1261,6 +1261,12 @@
    "titulo": "Steam Next Fest volta em junho de 2027 com demos gratuitas e novas medidas de análise",
    "quando": "2026-12-29T15:13:38.364075+00:00",
    "media_id": "18079743878603207"
+  },
+  "reel-2026-12-29": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Loading... #3: que jogo é esse?",
+   "quando": "2026-12-29T15:33:12.418179+00:00"
   }
  },
  "escolhas": 1,
@@ -1292,13 +1298,18 @@
   [
    "5525",
    "Brutal Legend"
+  ],
+  [
+   "257201",
+   "Star Wars Jedi: Fallen Order"
   ]
  ],
- "loadings": 2,
+ "loadings": 3,
  "antes_reel": {
   "reels": {
    "cow-level": "2026-12-25",
-   "kirby": "2026-12-26"
+   "kirby": "2026-12-26",
+   "vice-city": "2026-12-28"
   },
   "loading": [
    [
