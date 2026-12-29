@@ -1324,16 +1324,23 @@
    "titulo": "GTA 6 teve média de 22,8 milhões de jogadores ativos por dia no Natal, segundo levantamento",
    "quando": "2026-12-29T20:56:18.748217+00:00",
    "media_id": "18393719233233736"
+  },
+  "extra-2026-12-29": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Jogos de corrida. Só um fica: qual você salva?",
+   "quando": "2026-12-29T21:21:38.325971+00:00"
   }
  },
- "escolhas": 1,
+ "escolhas": 2,
  "nostalgia": [
   "21371",
   "50678"
  ],
  "antes": {
   "nostalgia": [
-   "21371"
+   "21371",
+   "50678"
   ],
   "escolhas": 1,
   "zerou": [
