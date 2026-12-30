@@ -1438,10 +1438,11 @@
    "media_id": "18121182548165244"
   },
   "reel-2026-12-30": {
-   "status": "tentando",
+   "status": "publicado",
    "tentativas": 1,
    "titulo": "Fase Secreta: Devil May Cry nasceu como Resident Evil 4",
-   "quando": "2026-12-30T15:33:02.155504+00:00"
+   "quando": "2026-12-30T15:33:39.489803+00:00",
+   "media_id": "18094188371282850"
   }
  },
  "escolhas": 2,
