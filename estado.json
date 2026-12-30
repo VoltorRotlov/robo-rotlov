@@ -1436,6 +1436,12 @@
    "titulo": "Reestruturação do Xbox sob Asha Sharma atinge 3.200 pessoas, segundo a Polygon",
    "quando": "2026-12-30T15:25:13.015407+00:00",
    "media_id": "18121182548165244"
+  },
+  "reel-2026-12-30": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Fase Secreta: Devil May Cry nasceu como Resident Evil 4",
+   "quando": "2026-12-30T15:33:02.155504+00:00"
   }
  },
  "escolhas": 2,
@@ -1489,9 +1495,13 @@
    [
     "5525",
     "Brutal Legend"
+   ],
+   [
+    "257201",
+    "Star Wars Jedi: Fallen Order"
    ]
   ],
-  "loadings": 2
+  "loadings": 3
  },
  "fila": {
   "konami-code": "2026-12-24",
@@ -1516,7 +1526,8 @@
  "reels": {
   "cow-level": "2026-12-25",
   "kirby": "2026-12-26",
-  "vice-city": "2026-12-28"
+  "vice-city": "2026-12-28",
+  "devil-may-cry": "2026-12-30"
  },
  "evolucao": {
   "00b05d94dc": "2026-12-25"
