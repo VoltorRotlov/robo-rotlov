@@ -1443,6 +1443,12 @@
    "titulo": "Fase Secreta: Devil May Cry nasceu como Resident Evil 4",
    "quando": "2026-12-30T15:33:39.489803+00:00",
    "media_id": "18094188371282850"
+  },
+  "extra-2026-12-30": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Inventário: Mundo aberto. Quantos você já jogou?",
+   "quando": "2026-12-30T21:20:06.195644+00:00"
   }
  },
  "escolhas": 2,
@@ -1455,7 +1461,7 @@
    "21371",
    "50678"
   ],
-  "escolhas": 1,
+  "escolhas": 2,
   "zerou": [
    "3070"
   ],
@@ -1535,5 +1541,30 @@
  },
  "zerou": [
   "3070"
- ]
+ ],
+ "inventarios": 1,
+ "inv_jogos": [
+  "3498",
+  "3328",
+  "28",
+  "5679",
+  "802",
+  "32",
+  "3070",
+  "422",
+  "278"
+ ],
+ "inv_temas": {
+  "Mundo aberto": [
+   "3498",
+   "3328",
+   "28",
+   "5679",
+   "802",
+   "32",
+   "3070",
+   "422",
+   "278"
+  ]
+ }
 }
