@@ -1452,10 +1452,11 @@
    "media_id": "17878787493601834"
   },
   "reel-2026-12-31": {
-   "status": "tentando",
+   "status": "publicado",
    "tentativas": 1,
    "titulo": "Loading... #4: que jogo é esse?",
-   "quando": "2026-12-31T15:31:23.061304+00:00"
+   "quando": "2026-12-31T15:31:58.798418+00:00",
+   "media_id": "18022040798961446"
   }
  },
  "escolhas": 2,
