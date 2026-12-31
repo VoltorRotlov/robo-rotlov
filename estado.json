@@ -1450,6 +1450,12 @@
    "titulo": "Inventário: Mundo aberto. Quantos você já jogou?",
    "quando": "2026-12-30T21:20:24.323294+00:00",
    "media_id": "17878787493601834"
+  },
+  "reel-2026-12-31": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Loading... #4: que jogo é esse?",
+   "quando": "2026-12-31T15:31:23.061304+00:00"
   }
  },
  "escolhas": 2,
@@ -1486,14 +1492,19 @@
   [
    "257201",
    "Star Wars Jedi: Fallen Order"
+  ],
+  [
+   "1090",
+   "This War of Mine"
   ]
  ],
- "loadings": 3,
+ "loadings": 4,
  "antes_reel": {
   "reels": {
    "cow-level": "2026-12-25",
    "kirby": "2026-12-26",
-   "vice-city": "2026-12-28"
+   "vice-city": "2026-12-28",
+   "devil-may-cry": "2026-12-30"
   },
   "loading": [
    [
