@@ -1471,6 +1471,12 @@
    "titulo": "Fase Secreta: Zelda tem uma sala secreta com o nome de um fã",
    "quando": "2027-01-01T15:34:33.532271+00:00",
    "media_id": "18151538965595757"
+  },
+  "extra-2027-01-01": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "“Uma espada não tem força se a mão que a segura não tiver coragem.”",
+   "quando": "2027-01-01T21:15:15.363234+00:00"
   }
  },
  "escolhas": 2,
@@ -1489,7 +1495,8 @@
   ],
   "fila": {
    "konami-code": "2026-12-24",
-   "halo-lauren": "2026-12-27"
+   "halo-lauren": "2026-12-27",
+   "creeper": "2026-12-31"
   },
   "inventarios": 1,
   "inv_jogos": [
@@ -1631,5 +1638,11 @@
    "422",
    "278"
   ]
- }
+ },
+ "cutscene": {
+  "00ffa1b769": "2027-01-01"
+ },
+ "cut_jogos": [
+  "The Legend of Zelda: Twilight Princess@2006"
+ ]
 }
