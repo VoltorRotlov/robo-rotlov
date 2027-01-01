@@ -1464,6 +1464,12 @@
    "titulo": "O Creeper do Minecraft era para ser um porco",
    "quando": "2026-12-31T21:17:53.428165+00:00",
    "media_id": "18231481102341642"
+  },
+  "reel-2027-01-01": {
+   "status": "tentando",
+   "tentativas": 1,
+   "titulo": "Fase Secreta: Zelda tem uma sala secreta com o nome de um fã",
+   "quando": "2027-01-01T15:33:57.244257+00:00"
   }
  },
  "escolhas": 2,
@@ -1551,9 +1557,13 @@
    [
     "257201",
     "Star Wars Jedi: Fallen Order"
+   ],
+   [
+    "1090",
+    "This War of Mine"
    ]
   ],
-  "loadings": 3
+  "loadings": 4
  },
  "fila": {
   "konami-code": "2026-12-24",
@@ -1587,7 +1597,8 @@
   "cow-level": "2026-12-25",
   "kirby": "2026-12-26",
   "vice-city": "2026-12-28",
-  "devil-may-cry": "2026-12-30"
+  "devil-may-cry": "2026-12-30",
+  "houlihan": "2027-01-01"
  },
  "evolucao": {
   "00b05d94dc": "2026-12-25"
